@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trợ lý AI trực Facebook, Zalo, website 24/7 | DQT Group</title>
+<meta name="description" content="Trợ lý AI trả lời khách hàng 24/7 trên Facebook Messenger, Zalo OA và website: tư vấn đúng bảng giá, đặt lịch hẹn, chuyển nhân viên khi cần. Cho phòng khám, spa, nhà hàng, khách sạn. Chạy thử 7 ngày miễn phí.">
+<style>
+:root{--ink:#0f1f33;--mut:#5a6577;--acc:#0b7a5c;--acc2:#e8f5f0;--gold:#c58a1d;--bg:#fbfaf7;--line:#e4e2dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}.w{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:#fbfaf7ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:19px;letter-spacing:.02em}.logo b{color:var(--acc)}
+nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-size:15px}nav a.btn{color:#fff}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px}
+.btn.alt{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0 40px}
+h1{font-size:44px;line-height:1.15;margin:0 0 16px;letter-spacing:-.5px}h1 em{font-style:normal;color:var(--acc)}
+h2{font-size:32px;line-height:1.2;margin:0 0 12px;letter-spacing:-.3px}h3{margin:0 0 6px;font-size:19px}
+.lead{font-size:19px;color:var(--mut);margin:0 0 26px}.tag{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.checks{list-style:none;padding:0;margin:22px 0 0}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+section{padding:64px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub{color:var(--mut);max-width:720px;margin:0 0 30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.card p{margin:0;color:var(--mut)}
+.num{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:12px}
+/* chat demo */
+.phone{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px #0f1f3322;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.ph-top{background:var(--acc);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:#fff3;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ph-top small{display:block;opacity:.85;font-size:13px}
+.tabs{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#f6f8f7}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fafbfa}
+.m{max-width:84%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.m.b{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m.t{color:var(--mut);font-style:italic;background:none;border:0;padding:2px 6px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px;background:#fafbfa}
+.sugg button{border:1px dashed var(--acc);background:#fff;color:var(--acc);border-radius:99px;padding:5px 10px;font-size:13px;cursor:pointer}
+.inp{display:flex;border-top:1px solid var(--line)}.inp input{flex:1;border:0;padding:14px;font-size:15px;outline:none}
+.inp button{border:0;background:#fff;color:var(--acc);font-weight:800;padding:0 18px;cursor:pointer}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--acc);box-shadow:0 18px 40px #0b7a5c22;position:relative}
+.plan.best:before{content:"Được chọn nhiều nhất";position:absolute;top:-13px;left:24px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.plan .p{font-size:30px;font-weight:800;margin:10px 0 0}.plan .p small{font-size:15px;color:var(--mut);font-weight:500}
+.plan .s{color:var(--mut);font-size:15px;margin-bottom:8px}.plan ul{padding-left:20px;margin:12px 0 22px;flex:1}.plan li{margin:5px 0;font-size:15px}
+.offer{background:linear-gradient(135deg,#0f1f33,#163a4f);color:#fff;border-radius:18px;padding:28px 30px;margin-top:26px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+.offer b{color:#ffd27a}.offer p{margin:6px 0 0;opacity:.9}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}th{background:#f3f5f4}
+td.y{color:var(--acc);font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--mut);margin:10px 0 0}
+form{display:grid;gap:12px}form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.ok{background:var(--acc2);color:var(--acc);padding:14px;border-radius:10px;font-weight:700;display:none}
+footer{padding:36px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.grid3,.grid2,.price{grid-template-columns:1fr}h1{font-size:33px}nav a:not(.btn){display:none}.offer{flex-direction:column;align-items:flex-start}.phone{height:520px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="logo">DQT Group · <b>Trợ lý AI</b></div>
+<nav><a href="#demo">Dùng thử demo</a><a href="#cach-lam">Cách làm</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a><a class="btn" href="#dang-ky">Chạy thử miễn phí</a></nav></div></header>
+
+<div class="w hero">
+<div>
+<span class="tag">Cho phòng khám · spa · nhà hàng · khách sạn</span>
+<h1>Khách nhắn lúc 11 giờ đêm.<br><em>Trợ lý AI trả lời ngay</em>, chốt luôn lịch hẹn.</h1>
+<p class="lead">Trợ lý AI của DQT Group trực Facebook Messenger, Zalo OA và website của bạn 24/7. Nó tư vấn đúng bảng giá và chính sách của bạn, hỏi tên, số điện thoại, giờ hẹn, rồi báo cho nhân viên. Câu khó thì chuyển người thật.</p>
+<a class="btn" href="#demo">Nói chuyện thử với trợ lý</a> <a class="btn alt" href="#dang-ky">Chạy thử 7 ngày miễn phí</a>
+<ul class="checks">
+<li>Trả lời trong vài giây, cả đêm, cả ngày lễ, Tết</li>
+<li>Học từ bảng giá, dịch vụ, câu hỏi thường gặp của chính bạn</li>
+<li>Cài xong trong 3 đến 5 ngày làm việc, bạn không phải làm kỹ thuật</li>
+<li>Hợp đồng và hóa đơn điện tử từ Công ty Cổ phần DQT Group</li>
+</ul>
+</div>
+<div id="demo">
+<div class="phone">
+<div class="ph-top"><div class="av" id="av">MA</div><div><b id="bizname">Nha khoa Minh An</b><small>Trợ lý AI · thường trả lời ngay</small></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="msgs" id="msgs"></div>
+<div class="sugg" id="sugg"></div>
+<form class="inp" id="chatf" onsubmit="return false"><input id="q" placeholder="Nhập câu hỏi như một khách hàng…" autocomplete="off" maxlength="400"><button id="send">Gửi</button></form>
+</div>
+<p class="note">Bản demo dùng dữ liệu mẫu của các doanh nghiệp giả định. Trợ lý thật sẽ dùng bảng giá và quy trình của bạn.</p>
+</div>
+</div>
+
+<section class="alt"><div class="w">
+<h2>Mỗi tin nhắn không ai trả lời là một khách đi sang chỗ khác</h2>
+<p class="sub">Khách hỏi giá rồi so sánh vài nơi một lúc. Ai trả lời trước, rõ ràng hơn, thường được chọn. Vấn đề của chủ doanh nghiệp nhỏ là không thể có người trực page suốt ngày đêm.</p>
+<div class="grid3">
+<div class="card"><h3>Ngoài giờ không ai trực</h3><p>Tin nhắn tối, đêm, cuối tuần và ngày lễ nằm chờ đến sáng hôm sau. Lúc đó khách đã đặt chỗ khác.</p></div>
+<div class="card"><h3>Nhân viên trả lời mỗi người một kiểu</h3><p>Báo giá sai, quên khuyến mãi, quên xin số điện thoại. Trợ lý AI trả lời theo đúng một kịch bản bạn đã duyệt.</p></div>
+<div class="card"><h3>Thuê thêm người thì tốn</h3><p>Một nhân viên trực page tốn vài triệu đồng mỗi tháng và vẫn cần nghỉ. Trợ lý AI chạy liên tục với chi phí thấp hơn nhiều.</p></div>
+</div>
+</div></section>
+
+<section id="cach-lam"><div class="w">
+<h2>Bạn chỉ cần gửi tài liệu. Mọi việc kỹ thuật chúng tôi làm.</h2>
+<p class="sub">Không cần cài phần mềm, không cần biết lập trình.</p>
+<div class="grid3">
+<div class="card"><div class="num">1</div><h3>Gửi bảng giá và câu hỏi hay gặp</h3><p>Ảnh chụp bảng giá, file Word, Excel hoặc đường link fanpage đều được. Chúng tôi tự soạn kho kiến thức cho trợ lý.</p></div>
+<div class="card"><div class="num">2</div><h3>Chạy thử 7 ngày trên kênh thật</h3><p>Trợ lý trực fanpage, Zalo OA hoặc website của bạn. Bạn xem từng cuộc trò chuyện và yêu cầu chỉnh sửa thoải mái.</p></div>
+<div class="card"><div class="num">3</div><h3>Hài lòng mới ký hợp đồng</h3><p>Sau đó trợ lý chạy hằng ngày. Bạn nhận báo cáo số khách, số lịch hẹn và các câu hỏi mới mỗi tuần.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>Trợ lý làm được gì</h2>
+<div class="grid2" style="margin-top:22px">
+<div class="card"><h3>Tư vấn đúng như nhân viên giỏi nhất</h3><p>Giải thích dịch vụ, báo giá, khuyến mãi, giờ mở cửa, đường đi, chính sách bảo hành. Không bịa: câu nào không có trong dữ liệu thì xin số điện thoại để nhân viên gọi lại.</p></div>
+<div class="card"><h3>Chốt lịch hẹn và giữ số điện thoại</h3><p>Hỏi tên, số điện thoại, dịch vụ, ngày giờ. Ghi vào Google Sheet hoặc phần mềm của bạn và báo ngay cho nhân viên qua Zalo hoặc email.</p></div>
+<div class="card"><h3>Chuyển người thật đúng lúc</h3><p>Khách phàn nàn, ca khó, hỏi ngoài phạm vi: trợ lý báo nhân viên tiếp quản, không để khách bực mình.</p></div>
+<div class="card"><h3>Nhắc lịch và chăm sóc sau dịch vụ</h3><p>Nhắc khách trước giờ hẹn, hỏi thăm sau điều trị, mời quay lại đúng chu kỳ (gói Chuyên sâu).</p></div>
+</div>
+</div></section>
+
+<section id="bang-gia"><div class="w">
+<h2>Bảng giá rõ ràng</h2>
+<p class="sub">Phí cài đặt trả một lần. Phí hằng tháng đã gồm chi phí AI, máy chủ, theo dõi và chỉnh sửa nội dung. Giá chưa gồm VAT (nếu có).</p>
+<div class="price">
+<div class="plan"><h3>Khởi đầu</h3><div class="s">Cho cửa hàng, cơ sở nhỏ</div>
+<div class="p">4.900.000đ <small>cài đặt</small></div><div class="p" style="font-size:22px">990.000đ <small>/ tháng</small></div>
+<ul><li>1 kênh: Facebook Messenger hoặc website</li><li>Kho kiến thức đến 100 câu hỏi, bảng giá</li><li>Thu tên và số điện thoại khách, báo qua email</li><li>Đến 2.000 tin nhắn mỗi tháng</li><li>Báo cáo hằng tháng</li></ul>
+<a class="btn alt" href="#dang-ky" data-plan="Khởi đầu">Chạy thử gói này</a></div>
+<div class="plan best"><h3>Tăng trưởng</h3><div class="s">Phòng khám, spa, nhà hàng đang chạy quảng cáo</div>
+<div class="p">9.900.000đ <small>cài đặt</small></div><div class="p" style="font-size:22px">1.490.000đ <small>/ tháng</small></div>
+<ul><li>3 kênh: Facebook, Zalo OA, website</li><li>Kho kiến thức không giới hạn số câu</li><li>Đặt lịch hẹn, ghi vào Google Sheet, báo nhân viên qua Zalo</li><li>Chuyển người thật khi cần</li><li>Đến 6.000 tin nhắn mỗi tháng</li><li>Báo cáo hằng tuần, chỉnh kịch bản không giới hạn</li></ul>
+<a class="btn" href="#dang-ky" data-plan="Tăng trưởng">Chạy thử gói này</a></div>
+<div class="plan"><h3>Chuyên sâu</h3><div class="s">Chuỗi nhiều chi nhánh, khách sạn</div>
+<div class="p">14.900.000đ <small>cài đặt</small></div><div class="p" style="font-size:22px">1.990.000đ <small>/ tháng</small></div>
+<ul><li>Mọi thứ của gói Tăng trưởng</li><li>Nhiều chi nhánh, nhiều fanpage</li><li>Kết nối phần mềm quản lý, CRM, lịch đặt phòng</li><li>Nhắc lịch hẹn, chăm sóc sau dịch vụ</li><li>Đến 15.000 tin nhắn mỗi tháng</li><li>Hỗ trợ ưu tiên</li></ul>
+<a class="btn alt" href="#dang-ky" data-plan="Chuyên sâu">Chạy thử gói này</a></div>
+</div>
+<div class="offer"><div><b>Ưu đãi cho 10 doanh nghiệp đầu tiên, đến hết 31/01/2027:</b> giảm 50% phí cài đặt và chạy thử 7 ngày miễn phí trên kênh thật. Không hài lòng thì không phải trả đồng nào.<p>Đăng ký trước, giữ suất trước. Đã ký thì giá tháng giữ nguyên trong 12 tháng.</p></div><a class="btn" href="#dang-ky" style="white-space:nowrap">Giữ suất ưu đãi</a></div>
+</div></section>
+
+<section class="alt"><div class="w">
+<h2>So với cách đang làm</h2>
+<table style="margin-top:20px">
+<tr><th></th><th>Tự trả lời / nhân viên kiêm nhiệm</th><th>Thuê nhân viên trực page</th><th>Trợ lý AI DQT Group</th></tr>
+<tr><td>Trực ngoài giờ, lễ, Tết</td><td>Không</td><td>Phải chia ca, trả thêm</td><td class="y">24/7</td></tr>
+<tr><td>Tốc độ trả lời</td><td>Vài giờ</td><td>Vài phút</td><td class="y">Vài giây</td></tr>
+<tr><td>Báo giá đúng, đồng nhất</td><td>Tùy người</td><td>Tùy người</td><td class="y">Theo đúng dữ liệu bạn duyệt</td></tr>
+<tr><td>Chi phí mỗi tháng</td><td>Thời gian của bạn</td><td>Vài triệu đồng trở lên</td><td class="y">Từ 990.000đ</td></tr>
+</table>
+</div></section>
+
+<section id="hoi-dap"><div class="w">
+<h2>Hỏi đáp</h2>
+<details open><summary>Trợ lý có trả lời sai hoặc bịa giá không?</summary><p>Trợ lý chỉ được trả lời dựa trên dữ liệu bạn cung cấp và duyệt. Câu nào không có trong dữ liệu, trợ lý nói sẽ nhờ nhân viên liên hệ lại và xin số điện thoại, không tự đoán. Bạn xem được mọi cuộc trò chuyện.</p></details>
+<details><summary>Có cần đổi fanpage, Zalo hay website không?</summary><p>Không. Trợ lý kết nối vào fanpage, Zalo Official Account và website bạn đang dùng. Nếu bạn chưa có Zalo OA, chúng tôi hướng dẫn tạo. Phí gói Zalo OA (nếu Zalo thu) do bạn trả trực tiếp cho Zalo.</p></details>
+<details><summary>Nhân viên của tôi còn trả lời được không?</summary><p>Có. Nhân viên vẫn nhắn như bình thường. Khi nhân viên vào cuộc trò chuyện, trợ lý tạm dừng để không chen ngang.</p></details>
+<details><summary>Dữ liệu khách hàng được bảo mật thế nào?</summary><p>Dữ liệu thuộc về doanh nghiệp của bạn, chỉ dùng để phục vụ chính khách của bạn, không bán, không chia sẻ cho bên thứ ba. Điều khoản bảo mật ghi rõ trong hợp đồng theo quy định bảo vệ dữ liệu cá nhân hiện hành.</p></details>
+<details><summary>Thanh toán và hóa đơn thế nào?</summary><p>Ký hợp đồng dịch vụ với Công ty Cổ phần DQT Group (MST 5702209273), thanh toán chuyển khoản, có hóa đơn điện tử. Phí tháng trả đầu mỗi tháng, ngưng bất cứ lúc nào với báo trước 30 ngày.</p></details>
+<details><summary>Bao lâu thì chạy được?</summary><p>Thường 3 đến 5 ngày làm việc kể từ khi nhận đủ tài liệu và quyền quản trị kênh. Kênh Zalo OA có thể lâu hơn nếu OA chưa được xác thực.</p></details>
+</div></section>
+
+<section class="alt" id="dang-ky"><div class="w grid2" style="align-items:start">
+<div>
+<h2>Đăng ký chạy thử 7 ngày miễn phí</h2>
+<p class="sub">Để lại thông tin, chúng tôi liên hệ trong giờ làm việc, hỏi vài câu về dịch vụ của bạn và dựng bản chạy thử. Không mất phí, không ràng buộc.</p>
+<p><b>Công ty Cổ phần DQT Group</b><br>MST: 5702209273<br>Văn phòng Hà Nội: Tòa Park 12, Khu đô thị Vinhomes Times City, Phường Vĩnh Tuy, Hà Nội<br>Hotline: <a href="tel:0389081091">0389 081 091</a><br>Email: <a href="mailto:office@dqtgroup.vn">office@dqtgroup.vn</a></p>
+</div>
+<div class="card">
+<form id="lead">
+<input name="name" placeholder="Họ tên của bạn" required maxlength="80">
+<input name="phone" placeholder="Số điện thoại / Zalo" required maxlength="20" inputmode="tel">
+<input name="biz" placeholder="Tên doanh nghiệp, link fanpage hoặc website" required maxlength="200">
+<select name="type"><option>Phòng khám / nha khoa</option><option>Spa / thẩm mỹ</option><option>Nhà hàng / quán cà phê</option><option>Khách sạn / homestay</option><option>Khác</option></select>
+<select name="plan" id="planSel"><option>Tăng trưởng</option><option>Khởi đầu</option><option>Chuyên sâu</option><option>Chưa biết, cần tư vấn</option></select>
+<textarea name="note" rows="3" placeholder="Bạn muốn trợ lý làm gì? (không bắt buộc)" maxlength="600"></textarea>
+<button class="btn" type="submit">Đăng ký chạy thử miễn phí</button>
+<div class="ok" id="okmsg">Đã nhận. Chúng tôi sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc gần nhất.</div>
+</form>
+</div>
+</div></section>
+
+<footer><div class="w">© 2026 Công ty Cổ phần DQT Group · MST 5702209273 · Tòa Park 12, Vinhomes Times City, Hà Nội · <a href="mailto:office@dqtgroup.vn">office@dqtgroup.vn</a> · <a href="tel:0389081091">0389 081 091</a></div></footer>
+
+<script>
+const API=(location.hostname.endsWith('workers.dev')||location.hostname.endsWith('dqtgroup.vn'))?'':'https://tro-ly-ai.soft-wave-de4a.workers.dev';
+const BIZ={
+ dental:{tab:'Nha khoa',name:'Nha khoa Minh An',av:'MA',hi:'Dạ Nha khoa Minh An xin chào anh/chị 😊 Em là trợ lý tư vấn. Anh/chị đang quan tâm dịch vụ nào ạ?',
+  sugg:['Cạo vôi răng bao nhiêu tiền?','Niềng răng mắc cài giá sao?','Tối nay 7h còn lịch không?','Phòng khám ở đâu?'],
+  faq:[[/vôi|cạo/,'Dạ cạo vôi và đánh bóng răng bên em giá 300.000đ cho cả hai hàm, làm khoảng 30 phút ạ. Anh/chị muốn đặt lịch ngày nào để em giữ chỗ ạ?'],[/niềng|mắc cài|chỉnh nha/,'Dạ niềng răng mắc cài kim loại bên em từ 28.000.000đ, mắc cài sứ từ 38.000.000đ, có trả góp 0% theo tháng ạ. Bác sĩ cần khám và chụp phim (miễn phí) để báo giá chính xác. Em đặt lịch khám miễn phí cho mình nhé?'],[/tẩy trắng|trắng/,'Dạ tẩy trắng răng tại phòng khám 2.500.000đ, khoảng 60 phút ạ.'],[/implant|trồng răng/,'Dạ cấy implant bên em từ 15.000.000đ/trụ tùy loại trụ, bác sĩ sẽ tư vấn khi khám ạ.'],[/ở đâu|địa chỉ|đường/,'Dạ phòng khám ở số 18 phố mẫu, quận mẫu (dữ liệu demo), có chỗ gửi xe máy và ô tô ạ.'],[/giờ|mở cửa|tối|lịch|đặt|hẹn|mai|nay/,'Dạ phòng khám mở 8h00 đến 20h30 tất cả các ngày ạ. Anh/chị cho em xin họ tên và số điện thoại, em giữ lịch và lễ tân sẽ nhắn xác nhận ngay ạ.'],[/\d{9,}/,'Dạ em đã ghi nhận thông tin, lễ tân sẽ gọi xác nhận lịch trong ít phút nữa ạ. Cảm ơn anh/chị! 🙏']]},
+ spa:{tab:'Spa',name:'Lá Sen Spa',av:'LS',hi:'Lá Sen Spa xin chào chị ạ 🌿 Chị cần em tư vấn liệu trình nào hôm nay ạ?',
+  sugg:['Gội đầu dưỡng sinh bao nhiêu?','Có combo massage không?','Chủ nhật còn chỗ không?','Có ưu đãi khách mới không?'],
+  faq:[[/gội/,'Dạ gội đầu dưỡng sinh 60 phút giá 180.000đ, 90 phút kèm massage cổ vai gáy 280.000đ ạ.'],[/massage|body|combo/,'Dạ combo massage body đá nóng 90 phút 450.000đ, tặng xông hơi thảo dược ạ.'],[/ưu đãi|khuyến mãi|giảm/,'Dạ khách mới được giảm 20% lần đầu cho mọi dịch vụ đến hết tháng này ạ.'],[/giờ|chỗ|lịch|đặt|chủ nhật|mai|nay/,'Dạ spa mở 9h đến 21h. Chị cho em xin tên, số điện thoại và giờ muốn đến, em giữ phòng cho chị ạ.'],[/\d{9,}/,'Dạ em đã giữ lịch cho chị, spa sẽ nhắn xác nhận qua Zalo ạ. Hẹn gặp chị 🌿']]},
+ food:{tab:'Nhà hàng',name:'Nhà hàng Bếp Mộc',av:'BM',hi:'Bếp Mộc xin chào anh/chị! Em có thể giúp đặt bàn, gửi thực đơn hoặc tư vấn tiệc ạ.',
+  sugg:['Đặt bàn 8 người tối thứ 7','Có phòng riêng không?','Gửi menu set 5 người','Có chỗ đỗ ô tô không?'],
+  faq:[[/phòng riêng|vip/,'Dạ nhà hàng có 3 phòng riêng 10 đến 20 khách, không thu phí phòng khi đặt từ 3.000.000đ ạ.'],[/menu|thực đơn|set/,'Dạ set 5 người 1.290.000đ gồm 6 món: gỏi, canh, gà, cá, rau và tráng miệng ạ.'],[/ô tô|xe|đỗ/,'Dạ có bãi đỗ ô tô miễn phí ngay cạnh nhà hàng ạ.'],[/đặt|bàn|người|tối|trưa|thứ/,'Dạ em giữ bàn được ạ. Anh/chị cho em xin tên, số điện thoại và giờ đến cụ thể nhé.'],[/\d{9,}/,'Dạ bàn đã được giữ, nhà hàng sẽ gọi xác nhận trước giờ đến ạ. Cảm ơn anh/chị!']]},
+ hotel:{tab:'Khách sạn',name:'Vịnh Xanh Hotel Hạ Long',av:'VX',hi:'Vịnh Xanh Hotel xin chào quý khách! Em hỗ trợ báo giá phòng, tour vịnh và đặt phòng ạ.',
+  sugg:['Phòng đôi view biển giá bao nhiêu?','Có đón sân bay Vân Đồn không?','Check-in mấy giờ?','Có tour vịnh không?'],
+  faq:[[/phòng|giá|đêm/,'Dạ phòng Deluxe đôi hướng biển 1.250.000đ/đêm gồm ăn sáng cho 2 người, cuối tuần phụ thu 200.000đ ạ.'],[/sân bay|vân đồn|đón/,'Dạ có xe đón sân bay Vân Đồn 650.000đ/chiều xe 7 chỗ ạ.'],[/check|nhận phòng|trả phòng/,'Dạ nhận phòng từ 14h, trả phòng trước 12h ạ.'],[/tour|vịnh|du thuyền/,'Dạ tour du thuyền vịnh Hạ Long 6 tiếng 850.000đ/khách, gồm bữa trưa ạ.'],[/\d{9,}/,'Dạ em đã ghi nhận yêu cầu, lễ tân sẽ gửi xác nhận đặt phòng qua Zalo ạ.']]}
+};
+let cur='dental',hist=[],busy=false;
+const $=s=>document.querySelector(s),msgs=$('#msgs');
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e6;return d}
+function setBiz(k){cur=k;hist=[];const b=BIZ[k];$('#bizname').textContent=b.name;$('#av').textContent=b.av;msgs.innerHTML='';add(b.hi,'b');
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.k==k));
+ const s=$('#sugg');s.innerHTML='';b.sugg.forEach(t=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>ask(t);s.appendChild(x)})}
+Object.keys(BIZ).forEach(k=>{const x=document.createElement('button');x.textContent=BIZ[k].tab;x.dataset.k=k;x.onclick=()=>setBiz(k);$('#tabs').appendChild(x)});
+function local(q){const l=q.toLowerCase();for(const [r,a] of BIZ[cur].faq)if(r.test(l))return a;return 'Dạ câu này em xin phép nhờ nhân viên tư vấn kỹ hơn ạ. Anh/chị để lại số điện thoại, bên em gọi lại ngay trong giờ làm việc nhé.'}
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;$('#q').value='';add(q,'u');const t=add('Đang soạn trả lời…','t');let a='';
+ try{const r=await fetch(API+'/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({biz:cur,messages:hist.concat([{role:'user',content:q}])})});
+  if(r.ok){const j=await r.json();a=(j.reply||'').trim()}}catch(e){}
+ if(!a){await new Promise(r=>setTimeout(r,700));a=local(q)}
+ t.remove();add(a,'b');hist.push({role:'user',content:q},{role:'assistant',content:a});hist=hist.slice(-10);busy=false}
+$('#send').onclick=()=>ask($('#q').value);$('#q').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();ask($('#q').value)}});
+setBiz('dental');
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{$('#planSel').value=a.dataset.plan}));
+$('#lead').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.page=location.href;let ok=false;
+ try{const r=await fetch(API+'/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(f)});ok=r.ok}catch(x){}
+ if(!ok){location.href='mailto:office@dqtgroup.vn?subject='+encodeURIComponent('Đăng ký chạy thử Trợ lý AI - '+f.biz)+'&body='+encodeURIComponent(Object.entries(f).map(([k,v])=>k+': '+v).join('\n'));}
+ $('#okmsg').style.display='block';e.target.querySelector('button').disabled=true});
+</script>
+</body>
+</html>
