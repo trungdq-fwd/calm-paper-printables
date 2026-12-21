@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trungdq-fwd.github.io/calm-paper-printables/sitemap.xml
