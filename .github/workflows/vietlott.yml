@@ -60,5 +60,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/vietlott/luck-log.jsonl .github/vietlott/tg-chat.txt 2>/dev/null || true
+          for f in .github/vietlott/luck-log.jsonl .github/vietlott/tg-chat.txt; do [ -f $f ] && git add $f; done
           git diff --cached --quiet || (git commit -m "Vietlott luck log" && git push)
