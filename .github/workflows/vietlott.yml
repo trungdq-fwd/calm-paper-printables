@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check draw
         id: c
+        if: inputs.date != 'test'
         run: |
           set +e
           for i in 1 2 3; do
@@ -35,6 +36,20 @@ jobs:
           gh issue create --title "$TITLE" --body "$OUT
 
           Chỉ mua vui, số ngẫu nhiên. Thử vận may TILAS." --assignee trungdq-fwd || gh issue create --title "$TITLE" --body "$OUT"
+      - name: Notify Ti on Telegram
+        if: (startsWith(steps.c.outputs.out, 'ALERT') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
+        env:
+          TG: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          OUT: ${{ steps.c.outputs.out }}
+        run: |
+          # Chat id: secret if set, else the chat that last messaged the bot (Ti sends /start once).
+          [ -z "$CHAT" ] && CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[-1]['message']['chat']['id'] if r else '')")
+          [ -z "$CHAT" ] && { echo "No chat yet: send /start to the bot"; exit 0; }
+          MSG="$OUT"; [ "${{ inputs.date }}" = "test" ] && MSG="TILAS: Telegram đã kết nối. Từ giờ cảnh báo Vietlott sẽ gửi vào đây."
+          curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$MSG
+
+          Thử vận may TILAS."
       - name: Save luck log
         run: |
           git config user.name "github-actions[bot]"
