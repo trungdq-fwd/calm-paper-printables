@@ -43,8 +43,14 @@ jobs:
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
           OUT: ${{ steps.c.outputs.out }}
         run: |
-          # Chat id: secret if set, else the chat that last messaged the bot (Ti sends /start once).
-          [ -z "$CHAT" ] && CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r[-1]['message']['chat']['id'] if r else '')")
+          echo "Bot: $(curl -s "https://api.telegram.org/bot$TG/getMe" | python3 -c "import sys,json;r=json.load(sys.stdin);print(r.get('result',{}).get('username'), r.get('ok'), r.get('description',''))")"
+          # Chat id: secret, else saved file, else the chat that messaged the bot (saved for later runs).
+          F=.github/vietlott/tg-chat.txt
+          [ -z "$CHAT" ] && [ -s $F ] && CHAT=$(cat $F)
+          if [ -z "$CHAT" ]; then
+            CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | python3 -c "import sys,json;d=json.load(sys.stdin);r=d.get('result') or [];print(d if not d.get('ok') else '',file=sys.stderr);m=[u.get('message') or u.get('my_chat_member') for u in r];m=[x for x in m if x];print(m[-1]['chat']['id'] if m else '')")
+            [ -n "$CHAT" ] && echo "$CHAT" > $F
+          fi
           [ -z "$CHAT" ] && { echo "No chat yet: send /start to the bot"; exit 0; }
           MSG="$OUT"; [ "${{ inputs.date }}" = "test" ] && MSG="TILAS: Telegram đã kết nối. Từ giờ cảnh báo Vietlott sẽ gửi vào đây."
           curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$MSG
@@ -54,5 +60,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/vietlott/luck-log.jsonl 2>/dev/null || true
+          git add .github/vietlott/luck-log.jsonl .github/vietlott/tg-chat.txt 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Vietlott luck log" && git push)
