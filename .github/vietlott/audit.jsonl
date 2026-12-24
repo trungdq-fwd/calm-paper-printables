@@ -4,3 +4,4 @@
 {"date": "2026-12-20", "game": "mega", "jackpot": 17.162, "winners": 0, "decision": "seed", "checked_at": "backfill"}
 {"date": "2026-12-22", "game": "power", "jackpot": 87.475, "winners": 0, "decision": "seed", "checked_at": "backfill"}
 {"date": "2026-12-23", "game": "mega", "jackpot": 19.238, "winners": 0, "decision": "seed", "checked_at": "backfill"}
+{"date": "2026-12-24", "game": "power", "draw": "1441", "jackpot": 93.685, "winners": 0, "result": [4, 7, 14, 19, 21, 45], "next_est": 99.9, "decision": "no-buy", "tickets": 0, "checked_at": "2026-12-24 20:01"}
