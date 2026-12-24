@@ -17,11 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Self-test (thresholds, budget, reminder, scoring)
+        id: t
+        run: python3 .github/vietlott/selftest.py
+        continue-on-error: true
       - name: Check draw
         id: c
         if: inputs.date != 'test'
         run: |
           set +e
+          if [ "${{ steps.t.outcome }}" != "success" ]; then
+            OUT="ERROR TILAS Luck: self-test thất bại, At cần sửa code. Xem: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "out<<EOF" >> "$GITHUB_OUTPUT"; echo "$OUT" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           for i in 1 2 3; do
             ARG="${{ inputs.date }}"
             [ "${{ github.event.schedule }}" = "31 8 * * 0,2-6" ] && ARG=remind
@@ -29,6 +37,7 @@ jobs:
             OUT=$(python3 .github/vietlott/check.py $ARG 2>&1) && break
             sleep 120
           done
+          case "$OUT" in NORESULT*|*Traceback*) OUT="ERROR TILAS Luck: 3 lần không lấy được kết quả từ minhchinh.com. ${OUT:0:200}";; esac
           echo "$OUT"
           echo "out<<EOF" >> "$GITHUB_OUTPUT"; echo "$OUT" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Notify Ti (GitHub issue = email + app notification)
@@ -42,7 +51,7 @@ jobs:
 
           Chỉ mua vui, số ngẫu nhiên. Thử vận may TILAS." --assignee trungdq-fwd || gh issue create --title "$TITLE" --body "$OUT"
       - name: Notify Ti on Telegram
-        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
+        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || startsWith(steps.c.outputs.out, 'ERROR') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -65,5 +74,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in .github/vietlott/luck-log.jsonl .github/vietlott/tg-chat.txt; do [ -f $f ] && git add $f || true; done
-          git diff --cached --quiet || (git commit -m "Vietlott luck log" && git push)
+          for f in .github/vietlott/luck-log.jsonl .github/vietlott/audit.jsonl .github/vietlott/tg-chat.txt; do [ -f $f ] && git add $f || true; done
+          git diff --cached --quiet || (git commit -m "Vietlott luck log" && (git push || (git pull --rebase && git push)))
