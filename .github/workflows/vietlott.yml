@@ -1,7 +1,9 @@
 name: Vietlott luck test
 on:
   schedule:
-    - cron: "45 12 * * 0,2-6"   # 19:45 Vietnam time, every draw day (not Monday)
+    - cron: "45 12 * * 0,2-6"   # 19:45 Vietnam time, every draw day (not Monday): check + alert
+    - cron: "31 8 * * 0,2-6"    # 15:31 Vietnam time: remind to buy before sales close
+    - cron: "13 1 1 * *"        # 08:13 on the 1st: monthly luck + budget report
   workflow_dispatch:
     inputs:
       date:
@@ -21,7 +23,10 @@ jobs:
         run: |
           set +e
           for i in 1 2 3; do
-            OUT=$(python3 .github/vietlott/check.py ${{ inputs.date }} 2>&1) && break
+            ARG="${{ inputs.date }}"
+            [ "${{ github.event.schedule }}" = "31 8 * * 0,2-6" ] && ARG=remind
+            [ "${{ github.event.schedule }}" = "13 1 1 * *" ] && ARG=report
+            OUT=$(python3 .github/vietlott/check.py $ARG 2>&1) && break
             sleep 120
           done
           echo "$OUT"
@@ -37,7 +42,7 @@ jobs:
 
           Chỉ mua vui, số ngẫu nhiên. Thử vận may TILAS." --assignee trungdq-fwd || gh issue create --title "$TITLE" --body "$OUT"
       - name: Notify Ti on Telegram
-        if: (startsWith(steps.c.outputs.out, 'ALERT') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
+        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
