@@ -1,87 +1,121 @@
 #!/usr/bin/env python3
-"""Vietlott jackpot watcher (thread 00). Usage: check.py [dd-mm-yyyy]
-Reads the draw result from minhchinh.com (vietlott.vn blocks bots).
-Prints one line: NODRAW / NOALERT ... / ALERT ... (with suggested numbers)."""
+"""TILAS Luck - Vietlott jackpot watcher.
+Usage: check.py [dd-mm-yyyy] | remind | report
+Reads draw results from minhchinh.com (vietlott.vn blocks bots).
+First output line: NODRAW / NORESULT / NOALERT / ALERT / REMIND / NOREMIND / REPORT.
+Test hooks: VL_HTML=<file> replaces the web page, VL_DIR=<dir> holds the logs, VL_NOW=dd-mm-yyyy."""
 import sys, re, secrets, datetime, urllib.request, json, os
+
 TZ = datetime.timezone(datetime.timedelta(hours=7))
-LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "luck-log.jsonl")
+DIR = os.environ.get("VL_DIR") or os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(DIR, "luck-log.jsonl")      # every suggested line (real + shadow) and its hits
+AUDIT = os.path.join(DIR, "audit.jsonl")       # one row per draw checked: for the bot scorecard
 NAMES = {"mega": "Mega 6/45", "power": "Power 6/55"}
 BUDGET = 1_000_000  # VND per year, entertainment only
-now = datetime.datetime.now(TZ)
-rows = [json.loads(l) for l in open(LOG) if l.strip()] if os.path.exists(LOG) else []
-mode = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1][:1].isdigit() else "check"
-if mode == "remind":  # afternoon of draw day, before sales close
-    due = [r for r in rows if r["for"] == f"{now:%Y-%m-%d}" and r.get("hits") is None]
-    for r in due:
-        print(f"REMIND Hôm nay {NAMES[r['game']]} jackpot ~{r['jackpot']} tỷ: mua {len(r['lines'])} vé trước 17:30. Số: " + " | ".join(" ".join(f"{x:02d}" for x in c) for c in r["lines"]))
-    if not due: print("NOREMIND")
-    sys.exit()
-if mode == "report":  # monthly + year-to-date budget
-    y = [r for r in rows if r["for"][:4] == f"{now:%Y}"]
-    last = (now.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
-    mo = [r for r in rows if r["for"][:7] == last]
-    spend = lambda rs: sum(len(r["lines"]) for r in rs) * 10000
-    prizes = lambda rs: sum(h >= 3 for r in rs for h in (r.get("hits") or []))
-    lines = sum(len(r["lines"]) for r in y)
-    print(f"REPORT Tháng {last}: {len(mo)} kỳ gợi ý, {spend(mo):,}đ, {prizes(mo)} vé trúng giải. "
-          f"Năm {now:%Y}: {spend(y):,}đ / ngân sách {BUDGET:,}đ, {prizes(y)}/{lines} vé trúng (kỳ vọng ~1/42 với Mega).")
-    sys.exit()
-d = datetime.datetime.strptime(sys.argv[1], "%d-%m-%Y") if mode == "check" and len(sys.argv) > 1 else now
-wd = d.weekday()  # Mon=0
 # Mega 6/45: Wed, Fri, Sun. Power 6/55: Tue, Thu, Sat.
 G = {"mega": dict(name="Mega 6/45", url="xs-mega-645-ket-qua-mega-645", n=45, alert=65, be=100, days={2, 4, 6}),
      "power": dict(name="Power 6/55", url="xs-power-655-ket-qua-power-655", n=55, alert=257, be=280, days={1, 3, 5})}
-game = next((k for k, g in G.items() if wd in g["days"]), None)
+
+now = datetime.datetime.strptime(os.environ["VL_NOW"], "%d-%m-%Y") if os.environ.get("VL_NOW") else datetime.datetime.now(TZ)
+load = lambda p: [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
+save = lambda p, rs: open(p, "w").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs))
+fmt = lambda c: " ".join(f"{x:02d}" for x in c)
+rows = load(LOG)
+real = [r for r in rows if not r.get("shadow")]
+mode = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1][:1].isdigit() else "check"
+
+if mode == "remind":  # afternoon of draw day, before sales close
+    due = [r for r in real if r["for"] == f"{now:%Y-%m-%d}" and r.get("hits") is None]
+    for r in due:
+        print(f"REMIND Hôm nay {NAMES[r['game']]} jackpot ~{r['jackpot']} tỷ: mua {len(r['lines'])} vé trước 17:30. Số: " + " | ".join(fmt(c) for c in r["lines"]))
+    if not due: print("NOREMIND")
+    sys.exit()
+
+if mode == "report":  # monthly luck + year-to-date budget
+    last = (now.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
+    y = [r for r in real if r["for"][:4] == last[:4]]
+    mo = [r for r in real if r["for"][:7] == last]
+    sh = [r for r in rows if r.get("shadow") and r["for"][:7] == last and r.get("hits") is not None]
+    spend = lambda rs: sum(len(r["lines"]) for r in rs) * 10000
+    prizes = lambda rs: sum(h >= 3 for r in rs for h in (r.get("hits") or []))
+    au = [a for a in load(AUDIT) if a["date"][:7] == last]
+    print(f"REPORT Tháng {last}: {len(au)} kỳ đã kiểm, {len(mo)} kỳ gợi ý mua, {spend(mo):,}đ, {prizes(mo)} vé trúng giải. "
+          f"Vé ma (không mua): {len(sh)} vé, {prizes(sh)} trúng giải. "
+          f"Năm {last[:4]}: {spend(y):,}đ / ngân sách {BUDGET:,}đ.")
+    sys.exit()
+
+d = datetime.datetime.strptime(sys.argv[1], "%d-%m-%Y") if len(sys.argv) > 1 and mode == "check" else now
+game = next((k for k, g in G.items() if d.weekday() in g["days"]), None)
 if not game:
     print("NODRAW"); sys.exit()
 g = G[game]
 url = f"https://www.minhchinh.com/{g['url']}-ngay-{d:%d-%m-%Y}.html"
-html = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf8", "ignore")
+if os.environ.get("VL_HTML"):
+    html = open(os.environ["VL_HTML"], encoding="utf8").read()
+else:
+    html = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf8", "ignore")
 s = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", html, flags=re.S)))
 m = re.search(r"Giải Trùng khớp Số lượng Giá trị Jackpot(?: 1)? ([\d,]+) ([\d,]+)", s)
-if not m or f"{d:%d/%m/%Y}" not in s[:3000]:
-    print(f"NORESULT {g['name']} {d:%d/%m/%Y} {url}"); sys.exit()
+rm = re.search(r"QSMT kỳ #(\d+) ngày " + re.escape(f"{d:%d/%m/%Y}") + r" ((?:\d\d ){6})", s)
+if not m or not rm:
+    print(f"NORESULT {g['name']} {d:%d/%m/%Y} {url}"); sys.exit(2)  # non-zero: the workflow retries
 winners, J = int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")) / 1e9
-# --- Luck log: score pending suggestions for this game against today's result ---
-rm = re.search(r"QSMT kỳ #\d+ ngày " + re.escape(f"{d:%d/%m/%Y}") + r" ((?:\d\d ){6})", s)
+draw_no, res = rm.group(1), [int(x) for x in rm.group(2).split()]
+
+if any(a["game"] == game and a["date"] == f"{d:%Y-%m-%d}" for a in load(AUDIT)):
+    print(f"DUP {g['name']} {d:%d/%m} already checked"); sys.exit()  # re-runs never double-alert
+# Score every pending line of this game (real and shadow) against today's result.
 luck = ""
-if rm and os.path.exists(LOG):
-    res = set(int(x) for x in rm.group(1).split())
-    rows = [json.loads(l) for l in open(LOG) if l.strip()]
-    for r in rows:
-        if r["game"] == game and r.get("hits") is None and r["for"] <= f"{d:%Y-%m-%d}":
-            r["hits"] = [len(res & set(c)) for c in r["lines"]]; r["date"] = f"{d:%Y-%m-%d}"
+for r in rows:
+    if r["game"] == game and r.get("hits") is None and r["for"] <= f"{d:%Y-%m-%d}":
+        r["hits"] = [len(set(res) & set(c)) for c in r["lines"]]; r["date"] = f"{d:%Y-%m-%d}"
+        if not r.get("shadow"):
             luck = f" LUCK: {len(r['lines'])} dãy của TILAS trùng {r['hits']} số (từ 3 số là trúng giải)."
-    open(LOG, "w").write("".join(json.dumps(r) + "\n" for r in rows))
 
 def pick(n):
     # Uniform random, rejecting combos many people pick (to lower split risk).
     while True:
         c = sorted(secrets.SystemRandom().sample(range(1, n + 1), 6))
-        if sum(x > 31 for x in c) < 2: continue            # birthday numbers
-        if any(c[i+2] - c[i] == 2 for i in range(4)): continue  # 3 in a row
-        if len({x // 10 for x in c}) < 3: continue         # clustered
-        if len({x % 10 for x in c}) < 4: continue          # same last digit / columns
-        if len({c[i+1] - c[i] for i in range(5)}) == 1: continue  # arithmetic
-        if sum(x % 7 == 0 for x in c) >= 4: continue       # multiplication patterns
+        if sum(x > 31 for x in c) < 2: continue                  # birthday numbers
+        if any(c[i+2] - c[i] == 2 for i in range(4)): continue   # 3 in a row
+        if len({x // 10 for x in c}) < 3: continue               # clustered
+        if len({x % 10 for x in c}) < 4: continue                # same last digit / columns
+        if len({c[i+1] - c[i] for i in range(5)}) == 1: continue # arithmetic
+        if sum(x % 7 == 0 for x in c) >= 4: continue             # multiplication patterns
         return c
 
-if winners > 0:
-    print(f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty WON by {winners}, resets.{luck}"); sys.exit()
-nxt = J * 1.06 + (2 if game == "mega" else 3)  # rough next-draw estimate
-if J < g["alert"]:
-    print(f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty, not won, next ~{nxt:.0f} ty (alert >= {g['alert']}).{luck}"); sys.exit()
-big = nxt >= g["be"]
-k = 10 if big else 1  # 10 tickets at/above EV breakeven (cut from 20 until verified), else 1
-spent = sum(len(r["lines"]) for r in rows if r["for"][:4] == f"{d:%Y}") * 10000
-if spent + k * 10000 > BUDGET: k = max(0, (BUDGET - spent) // 10000)
-if k == 0:
-    print(f"NOALERT {g['name']} jackpot {J:.1f} ty but yearly budget used up"); sys.exit()
-lines = []
-while len(lines) < k:
-    c = pick(g["n"])
-    if all(len(set(c) & set(o)) <= 2 for o in lines): lines.append(c)  # spread lines
-nums = " | ".join(" ".join(f"{x:02d}" for x in c) for c in lines)
-ev = f"VƯỢT mức hòa vốn kỳ vọng -> mua {k} vé ({k*10}k)" if big else f"dưới mức hòa vốn ~{g['be']} tỷ -> chỉ 1 vé (10k)"
-open(LOG, "a").write(json.dumps({"game": game, "for": f"{next(d + datetime.timedelta(days=i) for i in range(1, 8) if (d + datetime.timedelta(days=i)).weekday() in g['days']):%Y-%m-%d}", "jackpot": round(nxt), "lines": lines}) + "\n")
-print(f"ALERT {g['name']}: kỳ tới jackpot ~{nxt:.0f} tỷ (kỳ {d:%d/%m} {J:.1f} tỷ, chưa ai trúng), {ev}. Số: {nums}.{luck}")
+nxt_day = next(d + datetime.timedelta(days=i) for i in range(1, 8) if (d + datetime.timedelta(days=i)).weekday() in g["days"])
+# Next-draw jackpot = this jackpot + the last increase (backtest: median error ~0.7%, vs ~6% for J*1.06+c).
+prev = [a for a in load(AUDIT) if a["game"] == game and a["date"] < f"{d:%Y-%m-%d}"]
+step = J - prev[-1]["jackpot"] if prev and prev[-1]["winners"] == 0 and 0 < J - prev[-1]["jackpot"] < 0.3 * J else None
+nxt = 0 if winners else (J + step if step else J * 1.06 + (2 if game == "mega" else 3))
+# Shadow line: picked every draw, never sent, scored next draw -> tests picking + scoring at no cost.
+rows.append({"game": game, "for": f"{nxt_day:%Y-%m-%d}", "jackpot": round(nxt), "lines": [pick(g["n"])], "shadow": True})
+
+if winners:
+    decision, k, msg = "reset", 0, f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty WON by {winners}, resets.{luck}"
+elif J < g["alert"]:
+    decision, k, msg = "no-buy", 0, f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty, not won, next ~{nxt:.0f} ty (alert >= {g['alert']}).{luck}"
+else:
+    big = nxt >= g["be"]
+    k = 10 if big else 1  # 10 tickets at/above EV breakeven (cut from 20 until verified), else 1
+    spent = sum(len(r["lines"]) for r in real if r["for"][:4] == f"{nxt_day:%Y}") * 10000
+    k = min(k, max(0, (BUDGET - spent) // 10000))
+    if k == 0:
+        decision, msg = "budget-out", f"NOALERT {g['name']} jackpot {J:.1f} ty but yearly budget used up.{luck}"
+    else:
+        lines = []
+        while len(lines) < k:
+            c = pick(g["n"])
+            if all(len(set(c) & set(o)) <= 2 for o in lines): lines.append(c)  # spread lines
+        rows.append({"game": game, "for": f"{nxt_day:%Y-%m-%d}", "jackpot": round(nxt), "lines": lines})
+        ev = f"VƯỢT mức hòa vốn kỳ vọng -> mua {k} vé ({k*10}k)" if big else f"dưới mức hòa vốn ~{g['be']} tỷ -> chỉ 1 vé (10k)"
+        decision = f"buy-{k}"
+        msg = f"ALERT {g['name']}: kỳ tới {nxt_day:%d/%m} jackpot ~{nxt:.0f} tỷ (kỳ {d:%d/%m} {J:.1f} tỷ, chưa ai trúng), {ev}. Số: " + " | ".join(fmt(c) for c in lines) + f".{luck}"
+
+save(LOG, rows)
+audit = load(AUDIT)
+audit.append({"date": f"{d:%Y-%m-%d}", "game": game, "draw": draw_no, "jackpot": round(J, 3), "winners": winners,
+              "result": res, "next_est": round(nxt, 1), "decision": decision, "tickets": k, "checked_at": f"{now:%Y-%m-%d %H:%M}"})
+save(AUDIT, audit)
+print(msg)
