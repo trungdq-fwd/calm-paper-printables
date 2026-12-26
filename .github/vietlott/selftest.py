@@ -50,6 +50,10 @@ o = run(d, ["25-12-2026"], page("25/12/2026", 75, res=res, draw="1606")); check(
 # Missing or broken page.
 o = run(fresh(), ["23-12-2026"], "<html>maintenance</html>"); check("no result", o.startswith("NORESULT"), o)
 o = run(fresh(), ["21-12-2026"], ""); check("monday no draw", o == "NODRAW", o)
+# Morning brief: on Friday 25/12 the Mega alert from 23/12 is due -> MUA with the same numbers.
+d2 = fresh(); o = run(d2, ["23-12-2026"], page("23/12/2026", 70)); nums2 = o.split("Số: ")[1].split(".")[0]
+m = run(d2, ["morning"], now="25-12-2026"); check("morning brief buy", m.startswith("MORNING") and "MUA 1 vé" in m and nums2 in m, m)
+m = run(d2, ["morning"], now="28-12-2026"); check("morning brief monday", "không có kỳ quay" in m, m)
 # Monthly report runs and counts.
 r = run(d, ["report"], now="01-01-2027"); check("report", r.startswith("REPORT Tháng 2026-12") and "kỳ đã kiểm" in r, r)
 print(f"selftest: {ok} passed, {fail} failed"); sys.exit(1 if fail else 0)
