@@ -31,6 +31,32 @@ if mode == "remind":  # afternoon of draw day, before sales close
     if not due: print("NOREMIND")
     sys.exit()
 
+if mode == "morning":  # 08:00 daily brief: today's draw, jackpot vs threshold, what to buy, budget
+    WD = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"]
+    au = load(AUDIT)
+    today = f"{now:%Y-%m-%d}"
+    spent = sum(len(r["lines"]) for r in real if r["for"][:4] == today[:4]) * 10000
+    out = [f"MORNING ☀️ TILAS Luck {now:%d/%m} ({WD[now.weekday()]})."]
+    for k, g in G.items():
+        last = [a for a in au if a["game"] == k]
+        if not last: continue
+        a = last[-1]
+        est = a.get("next_est") or (0 if a["winners"] else a["jackpot"])
+        when = "Hôm nay quay" if now.weekday() in g["days"] else "Kỳ tới"
+        due = [r for r in real if r["game"] == k and r["for"] == today and r.get("hits") is None]
+        if a["winners"]:
+            state = f"kỳ {a['date'][8:10]}/{a['date'][5:7]} vừa nổ jackpot, giải quay về mức khởi điểm -> KHÔNG MUA"
+        elif due:
+            n = sum(len(r["lines"]) for r in due)
+            state = f"jackpot ~{est:.1f} tỷ -> MUA {n} vé trước 17:30. Số: " + " | ".join(fmt(c) for r in due for c in r["lines"])
+        else:
+            gap = g["alert"] - est
+            state = f"jackpot ~{est:.1f} tỷ, ngưỡng mua {g['alert']} tỷ" + (f", còn thiếu {gap:.0f} tỷ -> KHÔNG MUA" if gap > 0 else " -> đạt ngưỡng, chờ bot xác nhận sau kỳ quay")
+        out.append(f"{when} {g['name']}: {state}.")
+    if now.weekday() == 0: out.append("Hôm nay không có kỳ quay Mega/Power.")
+    out.append(f"Ngân sách năm: {spent:,}đ / {BUDGET:,}đ.")
+    print("\n".join(out)); sys.exit()
+
 if mode == "report":  # monthly luck + year-to-date budget
     last = (now.replace(day=1) - datetime.timedelta(days=1)).strftime("%Y-%m")
     y = [r for r in real if r["for"][:4] == last[:4]]

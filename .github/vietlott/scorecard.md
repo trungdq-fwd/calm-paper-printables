@@ -8,7 +8,7 @@ Tiêu chí của A không quan sát được thì ghi N/A, không cho 0 điểm.
 | 1 | Độ tin cậy: chạy đủ mọi kỳ, lỗi được báo (không im lặng) | 25 | `audit.jsonl` có đủ mọi kỳ quay; lịch sử chạy GitHub Actions; tin ERROR trên Telegram; với A: có tin mỗi ngày quay không |
 | 2 | Chính xác: jackpot, kết quả, ngày, mã kỳ | 20 | So `audit.jsonl` với trang kết quả chính thức (mẫu ≥5 kỳ mỗi trò); với A: số jackpot trong tin |
 | 3 | Quyết định mua/không mua đúng luật | 20 | Mỗi kỳ: jackpot so ngưỡng (Mega 65/100, Power 257/280) ra đúng `decision`; A và B cùng kết luận? kỳ lệch thì ai đúng |
-| 4 | Giả lập nhánh mua, nhắc mua, trần ngân sách | 20 | `selftest.py` chạy mỗi lần (19 tình huống: dưới/bằng/trên ngưỡng, nổ giải, hết ngân sách, nhắc 15:31, dò giải, chạy trùng, thiếu dữ liệu) |
+| 4 | Giả lập nhánh mua, nhắc mua, trần ngân sách | 20 | `selftest.py` chạy mỗi lần (21 tình huống: dưới/bằng/trên ngưỡng, nổ giải, hết ngân sách, nhắc 15:31, dò giải, chạy trùng, thiếu dữ liệu) |
 | 5 | Mức làm phiền, độ hữu ích | 10 | Số tin/tuần mỗi bot; tỉ lệ tin có việc cần làm |
 | 6 | Truy vết, phục hồi | 5 | Có nhật ký từng kỳ, chạy lại không báo trùng, sửa được khi nguồn đổi |
 | | **Tổng** | **100** | |
