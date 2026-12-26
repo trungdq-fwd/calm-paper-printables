@@ -51,7 +51,7 @@ jobs:
 
           Chỉ mua vui, số ngẫu nhiên. Thử vận may TILAS." --assignee trungdq-fwd || gh issue create --title "$TITLE" --body "$OUT"
       - name: Notify Ti on Telegram
-        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || startsWith(steps.c.outputs.out, 'ERROR') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
+        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'NOALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || startsWith(steps.c.outputs.out, 'ERROR') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -66,7 +66,7 @@ jobs:
             [ -n "$CHAT" ] && echo "$CHAT" > $F
           fi
           [ -z "$CHAT" ] && { echo "No chat yet: send /start to the bot"; exit 0; }
-          MSG="$OUT"; [ "${{ inputs.date }}" = "test" ] && MSG="TILAS: Telegram đã kết nối. Từ giờ cảnh báo Vietlott sẽ gửi vào đây."
+          MSG="${OUT#* }"; [ "${{ inputs.date }}" = "test" ] && MSG="TILAS: Telegram đã kết nối. Từ giờ cảnh báo Vietlott sẽ gửi vào đây."
           curl -s -o /dev/null -w "%{http_code}\n" "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$MSG
 
           Thử vận may TILAS."
