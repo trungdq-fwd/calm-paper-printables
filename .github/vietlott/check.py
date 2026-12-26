@@ -65,12 +65,16 @@ draw_no, res = rm.group(1), [int(x) for x in rm.group(2).split()]
 if any(a["game"] == game and a["date"] == f"{d:%Y-%m-%d}" for a in load(AUDIT)):
     print(f"DUP {g['name']} {d:%d/%m} already checked"); sys.exit()  # re-runs never double-alert
 # Score every pending line of this game (real and shadow) against today's result.
-luck = ""
+luck, ghost = "", ""
 for r in rows:
     if r["game"] == game and r.get("hits") is None and r["for"] <= f"{d:%Y-%m-%d}":
         r["hits"] = [len(set(res) & set(c)) for c in r["lines"]]; r["date"] = f"{d:%Y-%m-%d}"
-        if not r.get("shadow"):
-            luck = f" LUCK: {len(r['lines'])} dãy của TILAS trùng {r['hits']} số (từ 3 số là trúng giải)."
+        if r.get("shadow"):
+            ghost = f" Vé ma kỳ này ({fmt(r['lines'][0])}) trùng {r['hits'][0]} số."
+        else:
+            h = r["hits"]
+            luck = (f" LUCK: {len(h)} dãy của TILAS trùng {h} số (từ 3 số là trúng giải)." if len(h) <= 5 else
+                    f" LUCK: {len(h)} dãy của TILAS, {sum(x >= 3 for x in h)} vé trúng giải, cao nhất trùng {max(h)} số.")
 
 def pick(n):
     # Uniform random, rejecting combos many people pick (to lower split risk).
@@ -93,16 +97,16 @@ nxt = 0 if winners else (J + step if step else J * 1.06 + (2 if game == "mega" e
 rows.append({"game": game, "for": f"{nxt_day:%Y-%m-%d}", "jackpot": round(nxt), "lines": [pick(g["n"])], "shadow": True})
 
 if winners:
-    decision, k, msg = "reset", 0, f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty WON by {winners}, resets.{luck}"
+    decision, k, msg = "reset", 0, f"NOALERT {g['name']} kỳ #{draw_no} ({d:%d/%m}): KHÔNG MUA. Kết quả {fmt(res)}. Jackpot {J:.1f} tỷ đã có {winners} vé trúng (WON), kỳ tới quay về mức khởi điểm.{ghost}{luck}"
 elif J < g["alert"]:
-    decision, k, msg = "no-buy", 0, f"NOALERT {g['name']} {d:%d/%m} jackpot {J:.1f} ty, not won, next ~{nxt:.0f} ty (alert >= {g['alert']}).{luck}"
+    decision, k, msg = "no-buy", 0, f"NOALERT {g['name']} kỳ #{draw_no} ({d:%d/%m}): KHÔNG MUA. Kết quả {fmt(res)}. Jackpot {J:.1f} tỷ chưa ai trúng, kỳ tới {nxt_day:%d/%m} ~{nxt:.1f} tỷ; ngưỡng mua {g['alert']} tỷ, còn thiếu {g['alert'] - nxt:.0f} tỷ.{ghost}{luck}"
 else:
     big = nxt >= g["be"]
     k = 10 if big else 1  # 10 tickets at/above EV breakeven (cut from 20 until verified), else 1
     spent = sum(len(r["lines"]) for r in real if r["for"][:4] == f"{nxt_day:%Y}") * 10000
     k = min(k, max(0, (BUDGET - spent) // 10000))
     if k == 0:
-        decision, msg = "budget-out", f"NOALERT {g['name']} jackpot {J:.1f} ty but yearly budget used up.{luck}"
+        decision, msg = "budget-out", f"NOALERT {g['name']} kỳ #{draw_no} ({d:%d/%m}): KHÔNG MUA. Kết quả {fmt(res)}. Jackpot {J:.1f} tỷ đạt ngưỡng nhưng đã hết ngân sách {BUDGET:,}đ của năm.{ghost}{luck}"
     else:
         lines = []
         while len(lines) < k:
@@ -111,7 +115,7 @@ else:
         rows.append({"game": game, "for": f"{nxt_day:%Y-%m-%d}", "jackpot": round(nxt), "lines": lines})
         ev = f"VƯỢT mức hòa vốn kỳ vọng -> mua {k} vé ({k*10}k)" if big else f"dưới mức hòa vốn ~{g['be']} tỷ -> chỉ 1 vé (10k)"
         decision = f"buy-{k}"
-        msg = f"ALERT {g['name']}: kỳ tới {nxt_day:%d/%m} jackpot ~{nxt:.0f} tỷ (kỳ {d:%d/%m} {J:.1f} tỷ, chưa ai trúng), {ev}. Số: " + " | ".join(fmt(c) for c in lines) + f".{luck}"
+        msg = f"ALERT {g['name']} kỳ #{draw_no} ({d:%d/%m}): kết quả {fmt(res)}. Kỳ tới {nxt_day:%d/%m} jackpot ~{nxt:.0f} tỷ (kỳ {d:%d/%m} {J:.1f} tỷ, chưa ai trúng), {ev}. Số: " + " | ".join(fmt(c) for c in lines) + f".{ghost}{luck}"
 
 save(LOG, rows)
 audit = load(AUDIT)

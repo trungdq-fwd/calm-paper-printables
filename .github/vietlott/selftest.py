@@ -28,9 +28,9 @@ for game, date, ddmm, alert, be in [("power", "22/12/2026", "22-12-2026", 257, 2
     o = run(fresh(), [ddmm], page(date, alert - 0.1)); check(f"{game} below alert", o.startswith("NOALERT"), o)
     o = run(fresh(), [ddmm], page(date, alert));       check(f"{game} at alert = 1 ticket", o.startswith("ALERT") and "1 vé" in o, o)
     o = run(fresh(), [ddmm], page(date, be));          check(f"{game} above breakeven = 10 tickets", o.startswith("ALERT") and "10 vé" in o and o.count("|") == 9, o)
-    o = run(fresh(), [ddmm], page(date, be + 50, winners=1)); check(f"{game} won = reset", "WON" in o, o)
+    o = run(fresh(), [ddmm], page(date, be + 50, winners=1)); check(f"{game} won = reset", "WON" in o and o.startswith("NOALERT"), o)
 # Budget cap: 99 tickets already bought this year -> only 1 more; 100 -> none.
-for used, want in [(99, "1 vé"), (100, "budget")]:
+for used, want in [(99, "1 vé"), (100, "hết ngân sách")]:
     d = fresh(); json.dump({"game": "mega", "for": "2026-12-01", "jackpot": 1, "lines": [[1, 2, 3, 4, 5, 6]] * used}, open(os.path.join(d, "luck-log.jsonl"), "w"))
     o = run(d, ["23-12-2026"], page("23/12/2026", 150)); check(f"budget {used}", want in o, o)
 # Reminder on next draw day (Fri 25/12) with the same numbers; nothing the day after.
@@ -43,6 +43,7 @@ c = [int(x) for x in nums.split()]
 res = " ".join(f"{x:02d}" for x in sorted(c[:3] + [n for n in range(1, 46) if n not in c][:3]))
 o = run(d, ["25-12-2026"], page("25/12/2026", 75, res=res, draw="1606")); check("luck scored 3", "LUCK" in o and "[3]" in o, o)
 log = [json.loads(l) for l in open(os.path.join(d, "luck-log.jsonl"))]
+check("every draw gets an evaluation with the ghost ticket", "Vé ma" in o and "#1606" in o, o)
 check("shadow lines logged and scored", sum(1 for r in log if r.get("shadow")) == 2 and any(r.get("shadow") and r.get("hits") is not None for r in log))
 # Duplicate run on the same draw never alerts twice.
 o = run(d, ["25-12-2026"], page("25/12/2026", 75, res=res, draw="1606")); check("duplicate run", o.startswith("DUP"), o)
