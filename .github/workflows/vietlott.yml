@@ -43,17 +43,17 @@ jobs:
           echo "$OUT"
           echo "out<<EOF" >> "$GITHUB_OUTPUT"; echo "$OUT" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Notify Ti (GitHub issue = email + app notification)
-        if: startsWith(steps.c.outputs.out, 'ALERT') || contains(steps.c.outputs.out, 'LUCK:')
+        if: startsWith(steps.c.outputs.out, 'ALERT') || contains(steps.c.outputs.out, 'Vé TILAS đã mua')
         env:
           GH_TOKEN: ${{ github.token }}
           OUT: ${{ steps.c.outputs.out }}
         run: |
-          TITLE="Vietlott: $(echo "$OUT" | cut -c1-90)"
+          TITLE="Vietlott: $(echo "$OUT" | head -1 | cut -c1-90)"
           gh issue create --title "$TITLE" --body "$OUT
 
           Chỉ mua vui, số ngẫu nhiên. Thử vận may TILAS." --assignee trungdq-fwd || gh issue create --title "$TITLE" --body "$OUT"
       - name: Notify Ti on Telegram
-        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'NOALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || startsWith(steps.c.outputs.out, 'MORNING') || startsWith(steps.c.outputs.out, 'ERROR') || contains(steps.c.outputs.out, 'LUCK:') || inputs.date == 'test') && env.TG != ''
+        if: (startsWith(steps.c.outputs.out, 'ALERT') || startsWith(steps.c.outputs.out, 'NOALERT') || startsWith(steps.c.outputs.out, 'REMIND') || startsWith(steps.c.outputs.out, 'REPORT') || startsWith(steps.c.outputs.out, 'MORNING') || startsWith(steps.c.outputs.out, 'ERROR') || contains(steps.c.outputs.out, 'Vé TILAS đã mua') || inputs.date == 'test') && env.TG != ''
         env:
           TG: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
