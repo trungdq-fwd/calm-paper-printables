@@ -8,3 +8,4 @@
 {"date": "2026-12-25", "game": "mega", "draw": "1606", "jackpot": 21.251, "winners": 0, "result": [8, 14, 17, 24, 27, 39], "next_est": 23.3, "decision": "no-buy", "tickets": 0, "checked_at": "2026-12-25 20:39"}
 {"date": "2026-12-26", "game": "power", "draw": "1442", "jackpot": 102.003, "winners": 0, "result": [7, 20, 21, 44, 45, 51], "next_est": 110.3, "decision": "no-buy", "tickets": 0, "checked_at": "2026-12-26 20:29"}
 {"date": "2026-12-27", "game": "mega", "draw": "1607", "jackpot": 23.45, "winners": 1, "result": [12, 17, 29, 31, 41, 42], "next_est": 0, "decision": "reset", "tickets": 0, "checked_at": "2026-12-27 20:31"}
+{"date": "2026-12-29", "game": "power", "draw": "1443", "jackpot": 112.687, "winners": 0, "result": [14, 17, 25, 44, 46, 49], "next_est": 123.4, "decision": "no-buy", "tickets": 0, "checked_at": "2026-12-29 20:45"}
