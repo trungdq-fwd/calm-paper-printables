@@ -1,0 +1,56 @@
+name: Vietlott Lab
+# 20:15 Vietnam time on draw days (every day but Monday). No AI and no computer needed.
+on:
+  schedule:
+    - cron: "15 13 * * 0,2-6"
+  workflow_dispatch:
+    inputs:
+      quiet:
+        description: "true = check the Telegram connection without sending a message"
+        default: "false"
+  push:
+    branches: [claude/project-thread-qhiv4n]
+    paths: [.github/vietlott/lab/*.py, .github/vietlott/lab/*.c, .github/workflows/vietlott-lab.yml]
+permissions:
+  contents: write
+concurrency: vietlott-lab
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy || pip install -q --break-system-packages numpy
+      - name: Self-test
+        run: python3 .github/vietlott/lab/selftest.py
+      - name: Collect and analyse
+        if: github.event_name != 'push'
+        run: |
+          set -o pipefail
+          python3 .github/vietlott/lab/collect.py
+          python3 .github/vietlott/lab/lab.py | tee /tmp/report.txt
+      - name: Save results
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/vietlott/lab/*.jsonl .github/vietlott/lab/state.json
+          git diff --cached --quiet || (git commit -qm "Vietlott Lab: results" && (git push -q || (git pull -q --rebase && git push -q)))
+      - name: Telegram
+        if: always() && github.event_name != 'push'
+        env:
+          QUIET: ${{ inputs.quiet }}
+          LAB: ${{ secrets.TELEGRAM_LAB_TOKEN }}
+          LUCK: ${{ secrets.TELEGRAM_TOKEN }}
+        run: |
+          # The lab's own bot when its secret exists, else TILAS Luck. A private chat id is the same for every bot.
+          CHAT=$(cat .github/vietlott/tg-chat.txt 2>/dev/null || true)
+          [ -z "$CHAT" ] && { echo "no chat id"; exit 0; }
+          if [ -s /tmp/report.txt ]; then MSG=$(tail -n +2 /tmp/report.txt); else MSG="⚠️ Vietlott Lab: lần chạy hôm nay bị lỗi, kỳ sau sẽ tự chạy bù."; fi
+          for T in "$LAB" "$LUCK"; do
+            [ -z "$T" ] && continue
+            if [ "$QUIET" = true ]; then curl -s "https://api.telegram.org/bot$T/getChat?chat_id=$CHAT" | grep -q '"ok":true' && echo "telegram reachable, nothing sent" && exit 0; continue; fi
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://api.telegram.org/bot$T/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$MSG")
+            echo "telegram $CODE"; [ "$CODE" = 200 ] && exit 0
+          done
+          exit 1
