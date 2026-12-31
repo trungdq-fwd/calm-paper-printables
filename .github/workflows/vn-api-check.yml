@@ -1,0 +1,18 @@
+name: Vietnam API check
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: API answers and still requires the RapidAPI key
+        run: |
+          base=https://vn-toolkit.soft-wave-de4a.workers.dev
+          curl -fsS --retry 3 --retry-all-errors --max-time 20 "$base/" | jq -e '.name == "Vietnam Toolkit API" and (.endpoints | length) >= 15'
+          code=$(curl -sS --retry 3 --max-time 20 -o /dev/null -w '%{http_code}' "$base/v1/holidays?year=2027")
+          echo "direct call: $code"
+          test "$code" = 403
