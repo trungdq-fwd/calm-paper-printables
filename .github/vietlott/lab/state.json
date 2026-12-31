@@ -1,0 +1,366 @@
+{
+ "mega": {
+  "last": 1608,
+  "seed_hits": [],
+  "jackpot_test": {
+   "tất cả": {
+    "draws": 1572,
+    "won": 171,
+    "expected": 191.1,
+    "z": -1.58
+   },
+   "jackpot thấp": {
+    "draws": 524,
+    "won": 34,
+    "expected": 47.2,
+    "z": -2.04
+   },
+   "jackpot vừa": {
+    "draws": 524,
+    "won": 52,
+    "expected": 57.8,
+    "z": -0.82
+   },
+   "jackpot cao": {
+    "draws": 524,
+    "won": 85,
+    "expected": 86.0,
+    "z": -0.12
+   }
+  },
+  "methods": {
+   "ngẫu nhiên (đối chứng)": {
+    "back": 0.7658,
+    "z": -1.62,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng toàn lịch sử": {
+    "back": 0.7738,
+    "z": -1.24,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội toàn lịch sử": {
+    "back": 0.8225,
+    "z": 1.07,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 10 kỳ": {
+    "back": 0.7971,
+    "z": -0.14,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 10 kỳ": {
+    "back": 0.7978,
+    "z": -0.1,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 30 kỳ": {
+    "back": 0.7731,
+    "z": -1.27,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 30 kỳ": {
+    "back": 0.7724,
+    "z": -1.31,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 100 kỳ": {
+    "back": 0.7985,
+    "z": -0.07,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 100 kỳ": {
+    "back": 0.7869,
+    "z": -0.62,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "lâu chưa ra": {
+    "back": 0.7949,
+    "z": -0.24,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "vừa mới ra": {
+    "back": 0.7985,
+    "z": -0.07,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "đà tăng (EWMA 20)": {
+    "back": 0.7818,
+    "z": -0.86,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "Markov: số hay ra sau kỳ trước": {
+    "back": 0.8073,
+    "z": 0.34,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "Markov 2: số hay ra sau 2 kỳ": {
+    "back": 0.7927,
+    "z": -0.34,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "cặp số đi cùng kỳ trước": {
+    "back": 0.7804,
+    "z": -0.93,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "lặp lại kỳ cách 5 (vụ #1420/#1425)": {
+    "back": 0.8175,
+    "z": 0.83,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "theo thứ trong tuần": {
+    "back": 0.8269,
+    "z": 1.27,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số liền kề kỳ trước": {
+    "back": 0.8495,
+    "z": 2.34,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "láng giềng gần nhất (kỳ giống nhất)": {
+    "back": 0.7942,
+    "z": -0.28,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "chu kỳ Fourier": {
+    "back": 0.8204,
+    "z": 0.96,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "học máy (hồi quy logistic)": {
+    "back": 0.8211,
+    "z": 1.0,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   }
+  },
+  "e_value": 1.0,
+  "lead": "số liền kề kỳ trước",
+  "next": "2027-01-01"
+ },
+ "power": {
+  "last": 1444,
+  "seed_hits": [],
+  "jackpot_test": {
+   "tất cả": {
+    "draws": 1443,
+    "won": 60,
+    "expected": 70.2,
+    "z": -1.26
+   },
+   "jackpot thấp": {
+    "draws": 481,
+    "won": 15,
+    "expected": 15.6,
+    "z": -0.15
+   },
+   "jackpot vừa": {
+    "draws": 481,
+    "won": 13,
+    "expected": 20.1,
+    "z": -1.62
+   },
+   "jackpot cao": {
+    "draws": 481,
+    "won": 32,
+    "expected": 34.5,
+    "z": -0.45
+   }
+  },
+  "methods": {
+   "ngẫu nhiên (đối chứng)": {
+    "back": 0.6479,
+    "z": -0.32,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng toàn lịch sử": {
+    "back": 0.6367,
+    "z": -0.87,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội toàn lịch sử": {
+    "back": 0.6294,
+    "z": -1.22,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 10 kỳ": {
+    "back": 0.6479,
+    "z": -0.32,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 10 kỳ": {
+    "back": 0.6744,
+    "z": 0.96,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 30 kỳ": {
+    "back": 0.6391,
+    "z": -0.75,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 30 kỳ": {
+    "back": 0.6447,
+    "z": -0.48,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nóng 100 kỳ": {
+    "back": 0.6415,
+    "z": -0.63,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số nguội 100 kỳ": {
+    "back": 0.635,
+    "z": -0.95,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "lâu chưa ra": {
+    "back": 0.6407,
+    "z": -0.67,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "vừa mới ra": {
+    "back": 0.6696,
+    "z": 0.73,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "đà tăng (EWMA 20)": {
+    "back": 0.6375,
+    "z": -0.83,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "Markov: số hay ra sau kỳ trước": {
+    "back": 0.6423,
+    "z": -0.59,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "Markov 2: số hay ra sau 2 kỳ": {
+    "back": 0.6543,
+    "z": -0.01,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "cặp số đi cùng kỳ trước": {
+    "back": 0.6407,
+    "z": -0.67,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "lặp lại kỳ cách 5 (vụ #1420/#1425)": {
+    "back": 0.6447,
+    "z": -0.48,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "theo thứ trong tuần": {
+    "back": 0.6584,
+    "z": 0.18,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "số liền kề kỳ trước": {
+    "back": 0.6712,
+    "z": 0.81,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "láng giềng gần nhất (kỳ giống nhất)": {
+    "back": 0.66,
+    "z": 0.26,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "chu kỳ Fourier": {
+    "back": 0.6383,
+    "z": -0.79,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   },
+   "học máy (hồi quy logistic)": {
+    "back": 0.6463,
+    "z": -0.4,
+    "live_n": 0,
+    "live": null,
+    "live_z": null
+   }
+  },
+  "e_value": 1.0,
+  "lead": "số nguội 10 kỳ",
+  "next": "2027-01-02"
+ }
+}
