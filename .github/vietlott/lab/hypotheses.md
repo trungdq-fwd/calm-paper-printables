@@ -14,7 +14,13 @@ Quy tắc: ghi đề cương và ngưỡng TRƯỚC khi xem kết quả; ghi c�
 | 8 | Nhà cái né số nhiều người chọn | độ phổ biến từng số suy từ số giải ba, tách mẫu chéo | Mega z = -1,35; Power z = -0,81 | chưa đủ mạnh, theo dõi |
 
 Giả thuyết 7 và 8 làm sau khi có dữ liệu số vé trúng, trên toàn bộ lịch sử, nên chỉ kỳ quay từ 01/01/2027 mới là dữ liệu xác nhận.
-Lưu ý cho 7: nhiều vé trùng dãy làm số vé trúng dao động mạnh hơn Poisson, nên z thật còn nhỏ hơn.
+Lưu ý cho 7 (Pro góp ý): vé trùng dãy có thể làm phương sai lớn hơn Poisson. Đo phương sai thật từng kỳ: bằng 0,98 (Mega) và 0,91 (Power) lần Poisson, z tính theo phương sai thật gộp hai giải = -1,81, p hai phía khoảng 0,07. Chưa tính sai số của ước lượng vé bán. Vẫn chưa đủ mạnh.
+Lưu ý cho 6 (Pro góp ý): z = 2,34 là số lớn nhất chọn từ 40 lần thử, không phải bằng chứng.
+
+## Đề cương phiên 04/01/2027 (Pro đề xuất, chốt 01/01/2027, chưa chạy)
+1. Trùng bóng theo khoảng cách kỳ, toàn lịch sử Mega và Power. Thống kê: số cặp trùng ≥5/6 số chính, và ≥6/7 bóng với Power, trong các cửa sổ 1, 5, 10, 30 kỳ và toàn bộ. So với 10.000 lịch sử mô phỏng công bằng; lấy p nhỏ nhất trên mọi cửa sổ và ngưỡng rồi hiệu chỉnh bằng chính các mô phỏng đó. Ngưỡng: p đã hiệu chỉnh ≤ 0,01.
+2. Hụt jackpot: z theo phương sai thật, thêm sai số ước lượng vé bán (lấy từ chênh lệch giữa giải ba, giải nhì, giải nhất), tách theo giai đoạn và mức jackpot. Ngưỡng: |z| ≥ 3 trên toàn lịch sử; xác nhận chỉ bằng kỳ quay từ 01/01/2027.
+Đã xác minh: Power #944 quay ngày 14/10/2023 (bộ vietvudanh ghi sai).
 
 ## Hàng đợi
 - Bộ bóng/máy quay: có đổi hành vi theo giai đoạn không (change-point)?
