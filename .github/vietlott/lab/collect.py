@@ -38,9 +38,8 @@ def load(game):
 def main():
     for game, (slug, first, balls) in GAMES.items():
         db = load(game); start = len(db)
-        full = not db or 1 not in db
+        full = not db                       # history is fetched once; later runs stop at the first page with nothing new
         day = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).date(); stuck = 0
-        if full and db: day = dt.date.fromisoformat(min(r["date"] for r in db.values()))
         while day >= dt.date.fromisoformat(first):
             rows = parse(get(URL.format(slug, day.strftime("%d-%m-%Y"))), balls)
             new = [r for r in rows if r["id"] not in db]

@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "15 13 * * 0,2-6"
   workflow_dispatch:
+    inputs:
+      quiet:
+        description: "true = check the Telegram connection without sending a message"
+        default: "false"
   push:
     branches: [claude/project-thread-qhiv4n]
     paths: [.github/vietlott/lab/*.py, .github/vietlott/lab/*.c, .github/workflows/vietlott-lab.yml]
@@ -35,6 +39,7 @@ jobs:
       - name: Telegram
         if: always() && github.event_name != 'push'
         env:
+          QUIET: ${{ inputs.quiet }}
           LAB: ${{ secrets.TELEGRAM_LAB_TOKEN }}
           LUCK: ${{ secrets.TELEGRAM_TOKEN }}
         run: |
@@ -44,6 +49,7 @@ jobs:
           if [ -s /tmp/report.txt ]; then MSG=$(tail -n +2 /tmp/report.txt); else MSG="⚠️ Vietlott Lab: lần chạy hôm nay bị lỗi, kỳ sau sẽ tự chạy bù."; fi
           for T in "$LAB" "$LUCK"; do
             [ -z "$T" ] && continue
+            if [ "$QUIET" = true ]; then curl -s "https://api.telegram.org/bot$T/getChat?chat_id=$CHAT" | grep -q '"ok":true' && echo "telegram reachable, nothing sent" && exit 0; continue; fi
             CODE=$(curl -s -o /dev/null -w "%{http_code}" "https://api.telegram.org/bot$T/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$MSG")
             echo "telegram $CODE"; [ "$CODE" = 200 ] && exit 0
           done
