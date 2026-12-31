@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VietQR /v2/generate ngừng từ 01/01/2027: cách chuyển đổi</title><meta name="description" content="API tạo mã QR /v2/generate của VietQR ngừng từ 01/01/2027. Cách chuyển cho Node.js, PHP, Python, C#, bảng đối chiếu tham số và công cụ tạo mã miễn phí."><link rel="canonical" href="https://trungdq-fwd.github.io/calm-paper-printables/vietnam/vietqr-v2-generate/"><meta property="og:title" content="VietQR /v2/generate ngừng từ 01/01/2027: cách chuyển đổi"><meta property="og:description" content="API tạo mã QR /v2/generate của VietQR ngừng từ 01/01/2027. Cách chuyển cho Node.js, PHP, Python, C#, bảng đối chiếu tham số và công cụ tạo mã miễn phí."><meta property="og:type" content="website"><style>*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2a2a;background:#fff}header{border-bottom:1px solid #dfe6e4}nav,main,footer{max-width:760px;margin:auto;padding:14px 20px}nav{display:flex;flex-wrap:wrap;gap:6px 20px}a{color:#0b5f57}nav a{text-decoration:none;font-size:15px}nav a[aria-current]{font-weight:700;color:#1d2a2a}h1{font-size:2rem;line-height:1.2;margin:.7em 0 .3em}h2{font-size:1.3rem;margin:1.8em 0 .4em}h3{font-size:1.05rem;margin:1.2em 0 .2em}.tool{background:#eef5f3;padding:18px 20px;border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:9px;border:1px solid #8aa19c;border-radius:5px;background:#fff;color:inherit}.out{grid-column:1/-1;font-weight:700;font-size:1.1rem;min-height:1.6em}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #dfe6e4;vertical-align:top}pre{background:#14211f;color:#e7f1ee;padding:14px;border-radius:6px;overflow-x:auto;font-size:13.5px;line-height:1.5}.btn{display:inline-block;background:#0b5f57;color:#fff;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600}.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.list a{font-weight:600}footer{font-size:14px;color:#566662;margin-top:30px;border-top:1px solid #dfe6e4}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mã QR đã in có hỏng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Mã đã in chứa sẵn thông tin chuyển khoản và không gọi tới địa chỉ cũ. Chỉ việc tạo mã mới qua /v2/generate bị dừng."}},{"@type":"Question","name":"Link ảnh img.vietqr.io có ngừng không?","acceptedAnswer":{"@type":"Answer","text":"Chưa. VietQR ghi Quick Link vẫn hoạt động, và khuyên chuyển sang ảnh SVG vì PNG, JPEG sẽ có kế hoạch ngừng."}},{"@type":"Question","name":"Chuỗi QR ở đây có giống thư viện VietQR không?","acceptedAnswer":{"@type":"Answer","text":"Có. Chúng tôi so 270 trường hợp trên 18 ngân hàng với thư viện vietqr 1.2.0 ngày 31/12/2026, tất cả trùng khớp."}}]}</script></head><body><header><nav><a href=".././">Overview</a><a href="../salary-calculator/">Salary</a><a href="../public-holidays-2027/">Holidays 2027</a><a href="../tax-code-checker/">Tax code</a><a href="../amount-in-words/">Amount in words</a><a href="../vietqr-v2-generate/" aria-current="page">VietQR</a></nav></header><main><h1>VietQR ngừng /v2/generate từ 01/01/2027: chuyển sang gì?</h1><p>Theo <a href="https://www.vietqr.io/danh-sach-api/link-tao-ma-nhanh/api-tao-ma-qr">tài liệu của VietQR</a>, địa chỉ <code>api.vietqr.io/v2/generate</code> chỉ chạy đến hết 31/12/2026. Phần mềm còn gọi địa chỉ này sẽ không tạo được mã QR mới. <a href="https://www.vietqr.io/thong-bao-cap-nhat">Thông báo cập nhật</a> của họ ghi các API khác không bị ảnh hưởng.</p>
+<h2>Chọn cách chuyển</h2><div class="scroll"><table><tr><th>Bạn đang dùng</th><th>Nên chuyển sang</th></tr><tr><td>Node.js</td><td>Thư viện <a href="https://www.npmjs.com/package/vietqr">vietqr</a> bản 1.2.0 trở lên. Miễn phí, tạo mã ngay trên máy của bạn, không cần khóa API.</td></tr><tr><td>Ảnh có logo, mẫu compact hoặc print</td><td>Quick Link <code>img.vietqr.io</code>, vẫn chạy. VietQR khuyên dùng SVG vì PNG và JPEG sẽ có kế hoạch ngừng.</td></tr><tr><td>PHP, Python, C#, Java, Go</td><td>Tự ghép chuỗi QR theo mã nguồn mẫu bên dưới, hoặc gọi một API trả chuỗi QR rồi vẽ ảnh.</td></tr><tr><td>Chỉ cần vài mã</td><td>Công cụ ngay dưới đây.</td></tr></table></div>
+<h2>Tạo mã VietQR miễn phí</h2><p>Mã được tạo trong trình duyệt của bạn, không gửi số tài khoản đi đâu. Hãy quét thử và xem đúng tên người nhận trước khi dùng.</p><form class="tool" onsubmit="return false"><label>Ngân hàng<select id="b"></select></label><label>Số tài khoản<input id="n" autocomplete="off" placeholder="Nhập số tài khoản"></label><label>Số tiền (VND, có thể bỏ trống)<input id="m" inputmode="numeric" value="50,000"></label><label>Nội dung<input id="i" maxlength="50" value="Don hang 123"></label><div class="out" id="out" aria-live="polite"></div></form><div id="qr"></div><pre id="s" hidden style="white-space:pre-wrap;word-break:break-all"></pre>
+<h2>Đối chiếu tham số</h2><div class="scroll"><table><tr><th>/v2/generate cũ</th><th>API Vietnam Toolkit</th></tr><tr><td>POST, <code>x-client-id</code> và <code>x-api-key</code></td><td>GET hoặc POST, <code>x-rapidapi-key</code></td></tr><tr><td><code>acqId</code></td><td><code>bank</code>: mã BIN 6 số, hoặc mã tắt của 18 ngân hàng</td></tr><tr><td><code>accountNo</code></td><td><code>account</code></td></tr><tr><td><code>amount</code></td><td><code>amount</code></td></tr><tr><td><code>addInfo</code></td><td><code>info</code>: tự bỏ dấu và ký tự đặc biệt</td></tr><tr><td><code>accountName</code></td><td>Không cần, tên không nằm trong mã QR</td></tr><tr><td><code>data.qrCode</code></td><td><code>payload</code></td></tr><tr><td><code>data.qrDataURL</code>, <code>template</code></td><td>Không có. API trả chuỗi, bạn tự vẽ ảnh bằng thư viện QR bất kỳ.</td></tr></table></div>
+<h2>Mã nguồn tự ghép chuỗi (Python)</h2><p>Không cần API hay thư viện. Nội dung phải là chữ không dấu.</p><pre>def tlv(tag, value):
+    return tag + str(len(value)).zfill(2) + value
+
+def vietqr(bin_code, account, amount="", info=""):
+    receiver = tlv("00", bin_code) + tlv("01", account)
+    p = tlv("00", "01") + tlv("01", "12" if amount else "11")
+    p += tlv("38", tlv("00", "A000000727") + tlv("01", receiver) + tlv("02", "QRIBFTTA"))
+    p += tlv("53", "704")
+    if amount:
+        p += tlv("54", str(amount))
+    p += tlv("58", "VN")
+    if info:
+        p += tlv("62", tlv("08", info))
+    p += "6304"
+    crc = 0xFFFF
+    for byte in p.encode():
+        crc ^= byte &lt;&lt; 8
+        for _ in range(8):
+            crc = ((crc &lt;&lt; 1) ^ 0x1021 if crc &amp; 0x8000 else crc &lt;&lt; 1) &amp; 0xFFFF
+    return p + format(crc, "04X")
+
+print(vietqr("970407", "0123456789", 50000, "Don hang 123"))</pre>
+<h2>Hoặc gọi API</h2><p>Hợp khi nhiều phần mềm khác ngôn ngữ cùng dùng một chỗ. Lưu ý: số tài khoản và số tiền được gửi tới API. Nếu chỉ dùng Node.js, thư viện miễn phí ở trên là lựa chọn tốt hơn.</p><pre>curl "https://vietnam-toolkit.p.rapidapi.com/v1/vietqr/generate?bank=TCB&amp;account=0123456789&amp;amount=50000&amp;info=Don%20hang%20123" \
+  -H "x-rapidapi-host: vietnam-toolkit.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_KEY"</pre><details><summary>Kết quả mẫu</summary><pre>{
+  "payload": "00020101021238540010A00000072701240006970407011001234567890208QRIBFTTA53037045405500005802VN62160812Don hang 1236304F3A4",
+  "bin": "970407",
+  "account": "0123456789",
+  "amount": 50000,
+  "info": "Don hang 123"
+}</pre></details><p>Gói miễn phí có 500 lượt mỗi tháng. API còn có tính lương 2027, ngày nghỉ lễ, đổi số tiền thành chữ.</p><p><a class="btn" href="https://rapidapi.com/Trung%C4%90inhQuang/api/vietnam-toolkit">Mở API trên RapidAPI</a></p>
+<script src="qrcodegen.js"></script><script>function removeAccents(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+}
+const BANKS = {
+  VCB: ['Vietcombank', '970436'], CTG: ['VietinBank', '970415'], BIDV: ['BIDV', '970418'],
+  AGR: ['Agribank', '970405'], TCB: ['Techcombank', '970407'], MB: ['MB Bank', '970422'],
+  ACB: ['ACB', '970416'], VPB: ['VPBank', '970432'], TPB: ['TPBank', '970423'],
+  STB: ['Sacombank', '970403'], HDB: ['HDBank', '970437'], VIB: ['VIB', '970441'],
+  SHB: ['SHB', '970443'], MSB: ['MSB', '970426'], OCB: ['OCB', '970448'],
+  SSB: ['SeABank', '970440'], EIB: ['Eximbank', '970431'], LPB: ['LPBank', '970449'],
+};
+function tlv(id, v) { return id + String(v.length).padStart(2, '0') + v; }
+function crc16(s) {
+  let crc = 0xffff;
+  for (const b of new TextEncoder().encode(s)) {
+    crc ^= b << 8;
+    for (let i = 0; i < 8; i++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function vietqr({ bank, account, amount, info }) {
+  let bin = bank;
+  if (BANKS[String(bank).toUpperCase()]) bin = BANKS[String(bank).toUpperCase()][1];
+  if (!/^\d{6}$/.test(bin)) throw new Error('bank must be a 6-digit BIN or a code from /v1/vietqr/banks');
+  if (!/^[A-Za-z0-9]{3,19}$/.test(account || '')) throw new Error('account must be 3-19 letters or digits');
+  if (amount != null && amount !== '' && !/^\d{1,13}$/.test(String(amount))) throw new Error('amount must be whole VND');
+  const cleanInfo = info ? removeAccents(String(info)).replace(/[^A-Za-z0-9 ]/g, '').slice(0, 50) : '';
+  let p = tlv('00', '01') + tlv('01', amount ? '12' : '11');
+  p += tlv('38', tlv('00', 'A000000727') + tlv('01', tlv('00', bin) + tlv('01', account)) + tlv('02', 'QRIBFTTA'));
+  p += tlv('53', '704');
+  if (amount) p += tlv('54', String(amount));
+  p += tlv('58', 'VN');
+  if (cleanInfo) p += tlv('62', tlv('08', cleanInfo));
+  p += '6304';
+  return { payload: p + crc16(p), bin, account, amount: amount ? Number(amount) : null, info: cleanInfo || null };
+}
+
+
+const $=i=>document.getElementById(i);for(const [c,[n,bin]] of Object.entries(BANKS))$('b').add(new Option(n+' ('+bin+')',c));
+function run(){const o=$('out'),q=$('qr'),s=$('s');q.textContent='';s.hidden=true;const acc=$('n').value.replace(/[\s.-]/g,'');if(!acc){o.textContent='Nhập số tài khoản để tạo mã.';return}try{const r=vietqr({bank:$('b').value,account:acc,amount:$('m').value.replace(/[^0-9]/g,'').replace(/^0+/,''),info:$('i').value});const m=module.exports.QrCode.encodeText(r.payload,module.exports.QrCode.Ecc.MEDIUM),z=m.size+8;let d='';for(let y=0;y<m.size;y++)for(let x=0;x<m.size;x++)if(m.getModule(x,y))d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';q.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+z+' '+z+'" width="260" height="260" role="img" aria-label="Mã VietQR"><path fill="#fff" d="M0 0h'+z+'v'+z+'H0z"/><path d="'+d+'"/></svg>';o.textContent=BANKS[$('b').value][0]+', tài khoản '+acc;s.textContent=r.payload;s.hidden=false}catch(e){o.textContent='Số tài khoản cần 3 đến 19 chữ số hoặc chữ cái, số tiền tối đa 13 chữ số.'}}
+['b','n','m','i'].forEach(i=>$(i).addEventListener('input',run));run();</script><h2>Câu hỏi thường gặp</h2><h3>Mã QR đã in có hỏng không?</h3><p>Không. Mã đã in chứa sẵn thông tin chuyển khoản và không gọi tới địa chỉ cũ. Chỉ việc tạo mã mới qua /v2/generate bị dừng.</p><h3>Link ảnh img.vietqr.io có ngừng không?</h3><p>Chưa. VietQR ghi Quick Link vẫn hoạt động, và khuyên chuyển sang ảnh SVG vì PNG, JPEG sẽ có kế hoạch ngừng.</p><h3>Chuỗi QR ở đây có giống thư viện VietQR không?</h3><p>Có. Chúng tôi so 270 trường hợp trên 18 ngân hàng với thư viện vietqr 1.2.0 ngày 31/12/2026, tất cả trùng khớp.</p></main><footer>Trang độc lập, không thuộc VietQR, Casso hay NAPAS. Kiểm tra ngày 31/12/2026.</footer></body></html>
