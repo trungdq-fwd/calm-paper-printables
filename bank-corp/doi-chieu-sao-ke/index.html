@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối chiếu sao kê ngân hàng với sổ sách | Bank & Corp</title>
+<meta name="description" content="Bảng tự đối chiếu sao kê ngân hàng với sổ kế toán hoặc báo cáo sàn, chỉ ra từng dòng chênh lệch. Gửi ảnh cấu trúc bảng đã che số, nhận chẩn đoán 3 lỗi và phạm vi giá.">
+<link rel="canonical" href="https://ai.bankandcorp.com/doi-chieu-sao-ke/">
+<meta property="og:title" content="Sao kê một đằng, sổ một nẻo? Bảng tự chỉ ra từng dòng lệch.">
+<meta property="og:url" content="https://ai.bankandcorp.com/doi-chieu-sao-ke/"><meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#132d4a;--mut:#56687b;--line:#d5dde5;--bg:#f4f7f9;--ok:#0b7a55;--bad:#b3401f;--act:#e9b949}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#fff}
+.w{max-width:880px;margin:auto;padding:0 20px}
+header{padding:16px 0}header a{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;letter-spacing:-.02em;margin:24px 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(23px,3.2vw,30px);line-height:1.25;margin:0 0 14px}
+p{margin:0 0 14px;max-width:64ch}.mut{color:var(--mut)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--act);color:var(--ink);font-weight:700;padding:15px 22px;border-radius:8px;text-decoration:none;margin:4px 8px 8px 0}
+.btn.s{background:#fff;border:2px solid var(--ink);padding:13px 20px}
+.btn:focus-visible,a:focus-visible{outline:3px solid #3f83c5;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500;font-size:13.5px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}tr.x td{background:#fdf0eb}
+.box{background:var(--bg);border-radius:12px;padding:20px}
+ol{padding-left:22px;margin:0}ol li{margin-bottom:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 8px;font-size:19px}.card p{font-size:15.5px}
+footer{padding:32px 0 48px;color:var(--mut);font-size:14.5px;border-top:1px solid var(--line)}
+@media(max-width:640px){.cards{grid-template-columns:1fr}table{font-size:13.5px}th,td{padding:8px 5px}}
+</style></head><body>
+<header><div class="w"><a href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#132d4a"/><rect x="14" y="34" width="8" height="16" fill="#fff"/><rect x="28" y="26" width="8" height="24" fill="#fff"/><rect x="42" y="18" width="8" height="32" fill="#fff"/><path d="M12 30 L30 20 L52 10" stroke="#e9b949" stroke-width="4" fill="none" stroke-linecap="round"/></svg>BANK &amp; CORP</a></div></header>
+<main>
+<div class="w">
+<h1>Sao kê một đằng, sổ một nẻo? Bảng tự chỉ ra từng dòng lệch.</h1>
+<p>Dán sao kê ngân hàng và sổ kế toán (hoặc báo cáo sàn Shopee, TikTok Shop) vào hai trang. Bảng so theo ngày, số tiền và mã giao dịch, rồi tách riêng: khoản khớp, khoản chỉ có ở sao kê, khoản chỉ có ở sổ, tiền sàn còn treo.</p>
+<p><a class="btn" href="#gui">Gửi ảnh cấu trúc bảng đã che số</a></p>
+<p class="mut">Bạn nhận lại chẩn đoán 3 lỗi hay gặp trong bảng của mình và phạm vi giá, trước khi quyết định gì.</p>
+</div>
+
+<section><div class="w"><h2>Bảng chạy thế nào (dữ liệu giả)</h2>
+<table><thead><tr><th>Đợt tiền sàn</th><th class="n">Sàn báo</th><th class="n">Ngân hàng về</th><th>Kết quả</th></tr></thead><tbody>
+<tr><td>Đợt 1</td><td class="n">1.063.375</td><td class="n">1.063.375</td><td class="ok">Khớp</td></tr>
+<tr><td>Đợt 2</td><td class="n">1.812.715</td><td class="n">1.812.715</td><td class="ok">Khớp</td></tr>
+<tr class="x"><td>Đợt 3</td><td class="n">840.120</td><td class="n">813.120</td><td class="bad">Lệch 27.000</td></tr>
+<tr class="x"><td>Đợt 4</td><td class="n">1.507.730</td><td class="n">0</td><td class="bad">Chưa về</td></tr>
+</tbody></table>
+<p class="mut">Ngoài ra bảng tách tổng phí sàn, hàng hoàn, tiền còn treo chưa rút và tiền về không thuộc sàn để hạch toán riêng.</p>
+<div class="cards">
+<div class="card"><h3>Sao kê với sổ TK 112</h3><p>Khớp theo ngày và số tiền, cả hai chiều. Ra danh sách khoản chỉ có ở sao kê, chỉ có ở sổ, kèm tổng chênh.</p><a href="/mau/doi-chieu-sao-ke-mau.xlsx">Tải file mẫu (.xlsx)</a></div>
+<div class="card"><h3>Báo cáo sàn với tiền về</h3><p>So từng đợt rút tiền của sàn với tiền vào tài khoản, tách phí, hàng hoàn, tiền treo.</p><a href="/mau/doi-chieu-san-tmdt-sao-ke-mau.xlsx">Tải file mẫu (.xlsx)</a></div>
+</div>
+<p class="mut" style="margin-top:12px">Chạy trên Excel hoặc Google Sheets bạn đang dùng. Không cần cài phần mềm, dữ liệu nằm trong file của bạn.</p>
+</div></section>
+
+<section id="gui"><div class="w"><h2>Bắt đầu bằng một tấm ảnh</h2>
+<div class="box"><ol>
+<li>Chụp phần tiêu đề cột của sao kê và của sổ (hoặc báo cáo sàn), <b>che hết số tiền, tên và số tài khoản</b>. Chúng tôi chỉ cần biết bảng có những cột nào.</li>
+<li>Gửi qua Zalo, WhatsApp hoặc Telegram kèm một câu: mỗi tháng khoảng bao nhiêu dòng, dùng phần mềm kế toán nào.</li>
+<li>Trong 24 giờ làm việc bạn nhận chẩn đoán 3 lỗi dễ gây lệch và phạm vi giá. Muốn làm thì xem bản chạy bằng dữ liệu giả theo đúng cột của bạn, ưng rồi mới trả tiền.</li>
+</ol></div>
+<p style="margin-top:18px"><a class="btn" href="https://zalo.me/0972884499">Gửi qua Zalo</a><a class="btn s" href="https://wa.me/84972884499">WhatsApp</a><a class="btn s" href="https://t.me/+84972884499">Telegram</a></p>
+<p class="mut">Bảng làm riêng cho bạn từ 790.000 đồng, báo giá trước khi làm. Đừng gửi file thật hay số liệu khách hàng ở bước này.</p>
+</div></section>
+
+<section><div class="w"><h2>Ai làm</h2>
+<p>Người sáng lập có gần 10 năm thẩm định tín dụng tại ngân hàng, đọc sao kê và sổ sách doanh nghiệp hằng ngày. Bảng do chúng tôi dựng và kiểm bằng dữ liệu giả trước khi giao.</p>
+<p class="mut">Chúng tôi chỉ đối chiếu và chỉ ra chênh lệch. Chúng tôi không ghi sổ thay kế toán, không sửa số và không hứa kết quả vay vốn.</p>
+</div></section>
+</main>
+<footer><div class="w"><p>Bank &amp; Corp không phải ngân hàng hay tổ chức tín dụng: không nhận tiền gửi, không cho vay, không môi giới vay vốn. Số liệu trên trang và trong file mẫu là dữ liệu giả.</p><p><a href="/">Trang chủ Bank &amp; Corp</a></p></div></footer>
+</body></html>
