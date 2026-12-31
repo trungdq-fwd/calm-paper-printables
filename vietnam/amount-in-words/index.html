@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnamese Amount in Words Converter (Số tiền bằng chữ)</title><meta name="description" content="Convert VND, USD or EUR amounts to Vietnamese words for invoices, receipts and contracts. Free converter and API."><link rel="canonical" href="https://trungdq-fwd.github.io/calm-paper-printables/vietnam/amount-in-words/"><meta property="og:title" content="Vietnamese Amount in Words Converter (Số tiền bằng chữ)"><meta property="og:description" content="Convert VND, USD or EUR amounts to Vietnamese words for invoices, receipts and contracts. Free converter and API."><meta property="og:type" content="website"><style>*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2a2a;background:#fff}header{border-bottom:1px solid #dfe6e4}nav,main,footer{max-width:760px;margin:auto;padding:14px 20px}nav{display:flex;flex-wrap:wrap;gap:6px 20px}a{color:#0b5f57}nav a{text-decoration:none;font-size:15px}nav a[aria-current]{font-weight:700;color:#1d2a2a}h1{font-size:2rem;line-height:1.2;margin:.7em 0 .3em}h2{font-size:1.3rem;margin:1.8em 0 .4em}h3{font-size:1.05rem;margin:1.2em 0 .2em}.tool{background:#eef5f3;padding:18px 20px;border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:9px;border:1px solid #8aa19c;border-radius:5px;background:#fff;color:inherit}.out{grid-column:1/-1;font-weight:700;font-size:1.1rem;min-height:1.6em}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #dfe6e4;vertical-align:top}pre{background:#14211f;color:#e7f1ee;padding:14px;border-radius:6px;overflow-x:auto;font-size:13.5px;line-height:1.5}.btn{display:inline-block;background:#0b5f57;color:#fff;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600}.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.list a{font-weight:600}footer{font-size:14px;color:#566662;margin-top:30px;border-top:1px solid #dfe6e4}
+</style></head><body><header><nav><a href=".././">Overview</a><a href="../salary-calculator/">Salary</a><a href="../public-holidays-2027/">Holidays 2027</a><a href="../tax-code-checker/">Tax code</a><a href="../amount-in-words/" aria-current="page">Amount in words</a></nav></header><main><h1>Vietnamese amount in words</h1><p>Vietnamese invoices, receipts and contracts state the total in words as well as digits. Type an amount to get the Vietnamese text.</p><form class="tool" onsubmit="return false"><label>Amount<input id="a" inputmode="decimal" value="12,500,000"></label><label>Currency<select id="c"><option>VND</option><option>USD</option><option>EUR</option></select></label><div class="out" id="out" lang="vi" aria-live="polite"></div></form><h2>Spelling rules that trip up simple converters</h2><ul><li>1 is <i lang="vi">một</i>, but <i lang="vi">mốt</i> after twenty and above: 21 is <i lang="vi">hai mươi mốt</i>.</li><li>5 is <i lang="vi">năm</i>, but <i lang="vi">lăm</i> after ten: 15 is <i lang="vi">mười lăm</i>.</li><li>A zero in the tens place is read <i lang="vi">lẻ</i>: 105 is <i lang="vi">một trăm lẻ năm</i>.</li><li>Whole VND amounts end with <i lang="vi">chẵn</i>.</li></ul><section class="api"><h2>Get this from an API</h2><p>The same calculation is one GET request in the Vietnam Toolkit API. The free plan gives 500 requests a month.</p><pre>curl "https://vietnam-toolkit.p.rapidapi.com/v1/money/to-words?amount=12500000" \
+  -H "x-rapidapi-host: vietnam-toolkit.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_KEY"</pre><details><summary>Example response</summary><pre>{
+  "amount": "12500000",
+  "currency": "VND",
+  "words": "Mười hai triệu năm trăm nghìn đồng chẵn"
+}</pre></details><p><a class="btn" href="https://rapidapi.com/Trung%C4%90inhQuang/api/vietnam-toolkit">Open the API on RapidAPI</a></p></section><script>const DIGITS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+function readTriple(n, full) {
+  const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
+  const out = [];
+  if (full || h > 0) out.push(DIGITS[h], 'trăm');
+  if (t === 0) { if (u > 0 && (full || h > 0)) out.push('lẻ'); }
+  else if (t === 1) out.push('mười');
+  else out.push(DIGITS[t], 'mươi');
+  if (u > 0) {
+    if (u === 1 && t > 1) out.push('mốt');
+    else if (u === 5 && t > 0) out.push('lăm');
+    else if (u === 4 && t > 1) out.push('tư');
+    else out.push(DIGITS[u]);
+  }
+  return out.join(' ');
+}
+const UNITS = ['', 'nghìn', 'triệu', 'tỷ'];
+function numberToWords(num) {
+  num = BigInt(num);
+  if (num === 0n) return 'không';
+  const neg = num < 0n; if (neg) num = -num;
+  const groups = [];
+  while (num > 0n) { groups.push(Number(num % 1000n)); num /= 1000n; }
+  const parts = [];
+  for (let i = groups.length - 1; i >= 0; i--) {
+    const g = groups[i];
+    if (g === 0) { if (i % 3 === 0 && i > 0 && parts.length) parts.push('tỷ'); continue; }
+    const full = i < groups.length - 1;
+    let unit = UNITS[i % 3 === 0 && i > 0 ? 3 : i % 3];
+    let w = readTriple(g, full);
+    parts.push(w + (unit ? ' ' + unit : ''));
+  }
+  let s = parts.join(' ').replace(/\s+/g, ' ').replace(/(tỷ )+tỷ/g, 'tỷ').trim();
+  s = s.replace(/tỷ tỷ/g, 'tỷ');
+  return (neg ? 'âm ' : '') + s;
+}
+function moneyToWords(amount, currency = 'VND') {
+  const [intPart, frac] = String(amount).replace(/,/g, '').split('.');
+  if (!/^-?\d+$/.test(intPart)) throw new Error('amount must be a number');
+  const names = { VND: 'đồng', USD: 'đô la Mỹ', EUR: 'euro' };
+  let s = numberToWords(intPart) + ' ' + (names[currency] || currency);
+  if (frac && /^\d+$/.test(frac) && Number(frac) > 0 && currency !== 'VND') {
+    s += ' ' + numberToWords(frac.padEnd(2, '0').slice(0, 2)) + ' xu';
+  }
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return currency === 'VND' ? s + ' chẵn' : s;
+}
+
+
+const a=document.getElementById('a'),c=document.getElementById('c'),o=document.getElementById('out');function run(){try{o.textContent=a.value.trim()?moneyToWords(a.value.trim(),c.value):''}catch(e){o.textContent='Enter digits only.'}}a.addEventListener('input',run);c.addEventListener('input',run);run();</script></main><footer>General information, not tax or legal advice. Checked 31 December 2026.</footer></body></html>
