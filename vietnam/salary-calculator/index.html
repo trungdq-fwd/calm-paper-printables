@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vietnam Salary Calculator 2027: Gross to Net and Net to Gross</title><meta name="description" content="Convert Vietnam gross salary to net and back with the 2027 rules: 5 tax brackets, insurance caps and the new regional minimum wages from 1 January 2027."><link rel="canonical" href="https://trungdq-fwd.github.io/calm-paper-printables/vietnam/salary-calculator/"><meta property="og:title" content="Vietnam Salary Calculator 2027: Gross to Net and Net to Gross"><meta property="og:description" content="Convert Vietnam gross salary to net and back with the 2027 rules: 5 tax brackets, insurance caps and the new regional minimum wages from 1 January 2027."><meta property="og:type" content="website"><style>*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1d2a2a;background:#fff}header{border-bottom:1px solid #dfe6e4}nav,main,footer{max-width:760px;margin:auto;padding:14px 20px}nav{display:flex;flex-wrap:wrap;gap:6px 20px}a{color:#0b5f57}nav a{text-decoration:none;font-size:15px}nav a[aria-current]{font-weight:700;color:#1d2a2a}h1{font-size:2rem;line-height:1.2;margin:.7em 0 .3em}h2{font-size:1.3rem;margin:1.8em 0 .4em}h3{font-size:1.05rem;margin:1.2em 0 .2em}.tool{background:#eef5f3;padding:18px 20px;border-radius:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{font-size:14px;font-weight:600}input,select{display:block;width:100%;margin-top:4px;font:16px system-ui,sans-serif;padding:9px;border:1px solid #8aa19c;border-radius:5px;background:#fff;color:inherit}.out{grid-column:1/-1;font-weight:700;font-size:1.1rem;min-height:1.6em}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid #dfe6e4;vertical-align:top}pre{background:#14211f;color:#e7f1ee;padding:14px;border-radius:6px;overflow-x:auto;font-size:13.5px;line-height:1.5}.btn{display:inline-block;background:#0b5f57;color:#fff;padding:11px 18px;border-radius:6px;text-decoration:none;font-weight:600}.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.list a{font-weight:600}footer{font-size:14px;color:#566662;margin-top:30px;border-top:1px solid #dfe6e4}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Did income tax on salaries change in 2027?","acceptedAnswer":{"@type":"Answer","text":"The five brackets and the 15.5 million and 6.2 million VND deductions already applied for 2026. What changes for payroll on 1 January 2027 is the regional minimum wage, which raises the cap for unemployment insurance."}},{"@type":"Question","name":"Does this include the employer cost?","acceptedAnswer":{"@type":"Answer","text":"No. It covers the employee side only: insurance contributions, income tax and take-home pay."}}]}</script></head><body><header><nav><a href=".././">Overview</a><a href="../salary-calculator/" aria-current="page">Salary</a><a href="../public-holidays-2027/">Holidays 2027</a><a href="../tax-code-checker/">Tax code</a><a href="../amount-in-words/">Amount in words</a></nav></header><main><h1>Vietnam salary calculator 2027</h1><p>Monthly salary in VND for a tax-resident employee on a Vietnamese contract, using the rules in force from 1 January 2027.</p>
+<form class="tool" onsubmit="return false"><label>Direction<select id="dir"><option value="g">Gross to net</option><option value="n">Net to gross</option></select></label><label>Monthly amount (VND)<input id="amt" inputmode="numeric" value="30,000,000"></label><label>Dependents<input id="dep" type="number" min="0" step="1" value="0"></label><label>Region<select id="reg"><option value="1">I (Hanoi, Ho Chi Minh City)</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option></select></label><div class="out" id="out" aria-live="polite"></div></form>
+<h2>Common salaries, no dependents, region I</h2><div class="scroll"><table><tr><th>Gross</th><th>Insurance</th><th>Income tax</th><th>Net</th></tr><tr><td>15,000,000</td><td>1,575,000</td><td>0</td><td>13,425,000</td></tr><tr><td>20,000,000</td><td>2,100,000</td><td>120,000</td><td>17,780,000</td></tr><tr><td>30,000,000</td><td>3,150,000</td><td>635,000</td><td>26,215,000</td></tr><tr><td>50,000,000</td><td>5,250,000</td><td>2,425,000</td><td>42,325,000</td></tr><tr><td>80,000,000</td><td>5,607,000</td><td>8,278,600</td><td>66,114,400</td></tr><tr><td>120,000,000</td><td>5,947,000</td><td>20,065,900</td><td>93,987,100</td></tr><tr><td>200,000,000</td><td>5,947,000</td><td>47,993,550</td><td>146,059,450</td></tr></table></div>
+<h2>Rules used</h2><ul><li>Income tax: 5% up to 10 million VND of taxable income, 10% to 30, 20% to 60, 30% to 100, 35% above (Law 109/2025/QH15).</li><li>Deductions: 15.5 million for the employee and 6.2 million for each dependent, per month.</li><li>Employee insurance: 8% social, 1.5% health, 1% unemployment. Social and health are capped at 20 times 2,530,000 VND.</li><li>Unemployment insurance is capped at 20 times the regional minimum wage. From 1 January 2027 that wage is 5,700,000, 5,080,000, 4,450,000 and 4,040,000 VND for regions I to IV (Decree 399/2026/ND-CP).</li></ul>
+<section class="api"><h2>Get this from an API</h2><p>The same calculation is one GET request in the Vietnam Toolkit API. The free plan gives 500 requests a month.</p><pre>curl "https://vietnam-toolkit.p.rapidapi.com/v1/payroll/gross-to-net?gross=30000000&amp;dependents=1&amp;region=1&amp;year=2027" \
+  -H "x-rapidapi-host: vietnam-toolkit.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_KEY"</pre><details><summary>Example response</summary><pre>{
+  "gross": 30000000,
+  "insurance_salary": 30000000,
+  "employee_insurance": {
+    "bhxh_8": 2400000,
+    "bhyt_1_5": 450000,
+    "bhtn_1": 300000,
+    "total": 3150000,
+    "cap_bhxh_bhyt": 50600000,
+    "cap_bhtn": 114000000
+  },
+  "personal_deduction": 15500000,
+  "dependent_deduction": 6200000,
+  "dependents": 1,
+  "taxable_income": 5150000,
+  "pit": 257500,
+  "pit_brackets": [
+    {
+      "from": 0,
+      "to": 10000000,
+      "rate": 0.05,
+      "taxed_amount": 5150000,
+      "tax": 257500
+    }
+  ],
+  "net": 26592500,
+  "region": 1,
+  "year": 2027,
+  "rules": "PIT Law 109/2025/QH15 (5 brackets 5-35%, deductions 15.5M + 6.2M/dependent, tax period 2026+); employee insurance 10.5%; caps 20x base salary (2,530,000 from 01/07/2026) and 20x regional minimum wage (Decree 399/2026/ND-CP, applied for 2027)."
+}</pre></details><p><a class="btn" href="https://rapidapi.com/Trung%C4%90inhQuang/api/vietnam-toolkit">Open the API on RapidAPI</a></p></section>
+<script>const PIT_BRACKETS = [[10e6, 0.05], [30e6, 0.10], [60e6, 0.20], [100e6, 0.30], [Infinity, 0.35]];
+const PERSONAL_DEDUCTION = 15.5e6, DEPENDENT_DEDUCTION = 6.2e6;
+const BASE_SALARY = 2.53e6; // lương cơ sở from 01/07/2026 (2,340,000 before)
+const REGION_MIN_BY_YEAR = {
+  2026: { v: { 1: 5.31e6, 2: 4.73e6, 3: 4.14e6, 4: 3.7e6 }, ref: 'Decree 293/2025/ND-CP' },
+  2027: { v: { 1: 5.7e6, 2: 5.08e6, 3: 4.45e6, 4: 4.04e6 }, ref: 'Decree 399/2026/ND-CP' },
+};
+const vnYear = () => new Date(Date.now() + 7 * 36e5).getUTCFullYear();
+function pit(taxable) {
+  let tax = 0, lo = 0; const parts = [];
+  for (const [hi, r] of PIT_BRACKETS) {
+    if (taxable <= lo) break;
+    const amt = Math.min(taxable, hi) - lo; tax += amt * r; parts.push({ from: lo, to: hi === Infinity ? null : hi, rate: r, taxed_amount: amt, tax: Math.round(amt * r) }); lo = hi;
+  }
+  return { tax: Math.round(tax), brackets: parts };
+}
+function payroll({ gross, dependents = 0, region = 1, insuranceSalary, baseSalary = BASE_SALARY, year }) {
+  const y = year ?? Math.max(2026, Math.min(2027, vnYear()));
+  if (!REGION_MIN_BY_YEAR[y]) throw new Error('year must be 2026 or 2027');
+  const REGION_MIN = REGION_MIN_BY_YEAR[y].v;
+  if (!Number.isInteger(dependents) || dependents < 0) throw new Error('dependents must be a whole number >= 0');
+  if (insuranceSalary != null && insuranceSalary < 0) throw new Error('insurance_salary must be >= 0');
+  if (!(gross >= 0)) throw new Error('gross must be a number >= 0');
+  if (!REGION_MIN[region]) throw new Error('region must be 1-4');
+  const ins = insuranceSalary == null ? gross : insuranceSalary;
+  const capSI = 20 * baseSalary, capUI = 20 * REGION_MIN[region];
+  const bhxh = Math.round(Math.min(ins, capSI) * 0.08), bhyt = Math.round(Math.min(ins, capSI) * 0.015), bhtn = Math.round(Math.min(ins, capUI) * 0.01);
+  const insurance = bhxh + bhyt + bhtn;
+  const deductions = PERSONAL_DEDUCTION + DEPENDENT_DEDUCTION * dependents;
+  const taxable = Math.max(0, gross - insurance - deductions);
+  const t = pit(taxable);
+  return { gross, insurance_salary: ins, employee_insurance: { bhxh_8: bhxh, bhyt_1_5: bhyt, bhtn_1: bhtn, total: insurance, cap_bhxh_bhyt: capSI, cap_bhtn: capUI },
+    personal_deduction: PERSONAL_DEDUCTION, dependent_deduction: DEPENDENT_DEDUCTION * dependents, dependents, taxable_income: taxable,
+    pit: t.tax, pit_brackets: t.brackets, net: gross - insurance - t.tax, region, year: y,
+    rules: `PIT Law 109/2025/QH15 (5 brackets 5-35%, deductions 15.5M + 6.2M/dependent, tax period 2026+); employee insurance 10.5%; caps 20x base salary (2,530,000 from 01/07/2026) and 20x regional minimum wage (${REGION_MIN_BY_YEAR[y].ref}, applied for ${y}).` };
+}
+function netToGross(o) {
+  if (!(o.net >= 0)) throw new Error('net must be a number >= 0');
+  let lo = o.net, hi = o.net * 2 + 50e6;
+  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (payroll({ ...o, gross: mid }).net < o.net) lo = mid; else hi = mid; }
+  return payroll({ ...o, gross: Math.ceil(hi) });
+}
+
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US');function run(){const a=Number($('amt').value.replace(/[^0-9]/g,''));const o={dependents:Math.max(0,Math.floor(+$('dep').value||0)),region:+$('reg').value,year:2027};const r=$('dir').value==='g'?payroll({...o,gross:a}):netToGross({...o,net:a});$('out').textContent='Gross '+f(r.gross)+' | Insurance '+f(r.employee_insurance.total)+' | Tax '+f(r.pit)+' | Net '+f(r.net)+' VND'}
+['dir','amt','dep','reg'].forEach(i=>$(i).addEventListener('input',run));$('amt').addEventListener('blur',e=>{e.target.value=f(Number(e.target.value.replace(/[^0-9]/g,'')))});run();</script><h2>Questions</h2><h3>Did income tax on salaries change in 2027?</h3><p>The five brackets and the 15.5 million and 6.2 million VND deductions already applied for 2026. What changes for payroll on 1 January 2027 is the regional minimum wage, which raises the cap for unemployment insurance.</p><h3>Does this include the employer cost?</h3><p>No. It covers the employee side only: insurance contributions, income tax and take-home pay.</p></main><footer>General information, not tax or legal advice. Checked 31 December 2026.</footer></body></html>
