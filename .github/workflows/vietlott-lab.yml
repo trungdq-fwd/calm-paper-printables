@@ -1,0 +1,16 @@
+name: Vietlott Lab
+on:
+  push:
+    branches: [claude/project-thread-qhiv4n]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 30 https://www.minhngoc.net/robots.txt | head -40; echo ----
+          for g in power-6x55/17-11-2026 mega-6x45/18-11-2026 mega-6x45; do
+          curl -s -m 30 -w "\n%{http_code} %{size_download}\n" "https://www.minhngoc.net/ket-qua-xo-so/dien-toan-vietlott/$g.html" -o p.html; ls -l p.html; grep -o 'Kỳ vé[^/]*/[^/]*/[0-9]*' p.html | head -12; sleep 2; done
+          curl -s -m 30 "https://www.minhngoc.net/ket-qua-xo-so/dien-toan-vietlott/power-6x55/17-11-2026.html" -o p.html
+          python3 - <<'P'
+          s=open('p.html',encoding='utf8').read(); i=s.find('Kỳ vé'); print(s[i-600:i+4200])
+          P
