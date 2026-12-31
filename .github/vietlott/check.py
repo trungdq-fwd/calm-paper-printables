@@ -34,6 +34,7 @@ if mode == "remind":  # afternoon of draw day, before sales close
         out = ["REMIND ⏰ Nhắc mua vé hôm nay (trước 17:30)"]
         for r in due:
             out += ["", f"🎯 {NAMES[r['game']]} · jackpot ~{ty(r['jackpot'])}", f"🎟 Mua {len(r['lines'])} vé:", block(r["lines"])]
+            if r.get("note"): out += [r["note"]]
         print("\n".join(out))
     else: print("NOREMIND")
     sys.exit()
