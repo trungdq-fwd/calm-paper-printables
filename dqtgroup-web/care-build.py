@@ -21,9 +21,20 @@ head=re.sub(r'(og:title" content=").*?"',lambda m:m[1]+'DQT Group: chăm sóc s�
 head=re.sub(r'(og:description" content=").*?"',lambda m:m[1]+D+'"',head)
 head=sub(head,[('<html lang="en">','<html lang="vi">'),('rel="canonical" href="https://care.dqtgroup.vn/"','rel="canonical" href="https://care.dqtgroup.vn/vi/"'),('<h'+'ead>','<head>')])
 svc=['Xét nghiệm bệnh lây truyền qua đường tình dục','Kiểm tra sức khỏe tổng quát','Kiểm tra dinh dưỡng tại nhà','Khám vi chất cho trẻ em','Tầm soát ung thư tại nhà (trên 40 tuổi)','Tầm soát ung thư tại nhà (dưới 40 tuổi)','Sức khỏe tâm lý','Dịch vụ Y tế cá nhân hóa (VVIP)']
-def card(tag,h,price,lis,s): return f'<div class="card"><div class="tag">{tag}</div><h3>{h}</h3><div class="price">{price}</div><ul>'+''.join(f'<li>{x}</li>' for x in lis)+f'</ul><a class="btn ghost" href="#book" data-svc="{s}">Đặt lịch</a></div>\n'
 Q='Báo giá theo yêu cầu'
-cards=card('Tại nhà','Xét nghiệm bệnh lây truyền qua đường tình dục','1.256.000 ₫',['HIV, viêm gan B, giang mai','Real-time PCR 4 tác nhân','Kết quả trong 24–48 giờ'],svc[0])+card('Hằng năm','Kiểm tra sức khỏe tổng quát','818.000 ₫',['Gan, thận, đường huyết và HbA1c','Mỡ máu, axit uric','Thêm H. pylori: 526.000 ₫'],svc[1])+card('Tại nhà','Tầm soát ung thư',Q,['Gói cho người dưới 40 tuổi','Gói cho người trên 40 tuổi','Danh mục chọn theo tuổi và giới tính'],svc[4])+card('Gia đình','Dinh dưỡng và vi chất',Q,['Kiểm tra dinh dưỡng tại nhà','Khám vi chất cho trẻ em'],svc[2])+card('Tâm lý','Sức khỏe tâm lý',Q,['Khám và điều trị sức khỏe tinh thần','Đánh giá và sàng lọc sức khỏe tâm lý','Đánh giá cho thanh thiếu niên'],svc[6])
+def card(img,h,price,lis,s):
+    pic=f'<a class="pic" href="/img/{img}.webp"><img src="/img/{img}.webp" alt="Ảnh giới thiệu: {h}" loading="lazy" width="900" height="900"></a>' if img else ''
+    ul='<ul>'+''.join(f'<li>{x}</li>' for x in lis)+'</ul>' if lis else ''
+    return f'<div class="card svc">{pic}<h3>{h}</h3><div class="price">{price}</div>{ul}<a class="btn ghost" href="#book" data-svc="{s}">Đặt lịch</a></div>\n'
+cards=(card('xet-nghiem-sti','Xét nghiệm bệnh lây truyền qua đường tình dục','1.256.000 ₫',['HIV, viêm gan B, giang mai','Real-time PCR 4 tác nhân','Kết quả trong 24–48 giờ'],svc[0])
+ +card('ung-thu-tren-40','Tầm soát ung thư từ 40 tuổi',Q,[],svc[4])
+ +card('ung-thu-duoi-40','Tầm soát ung thư dưới 40 tuổi',Q,[],svc[5])
+ +card('dinh-duong','Kiểm tra dinh dưỡng tại nhà',Q,[],svc[2])
+ +card('vi-chat-tre-em','Khám vi chất cho trẻ em',Q,[],svc[3])
+ +card('suc-khoe-tinh-than','Khám và điều trị sức khỏe tinh thần',Q,[],svc[6])
+ +card('sang-loc-tam-ly','Đánh giá và sàng lọc sức khỏe tâm lý',Q,[],svc[6])
+ +card('tam-ly-thanh-thieu-nien','Đánh giá sức khỏe tâm lý thanh thiếu niên',Q,[],svc[6])
+ +card('','Kiểm tra sức khỏe tổng quát','818.000 ₫',['Gan, thận, đường huyết và HbA1c','Mỡ máu, axit uric','Thêm H. pylori: 526.000 ₫','Lấy mẫu tại nhà','Kết quả do đơn vị y tế đối tác phát hành'],svc[1]))
 opts=''.join(f'<option>{x}</option>' for x in svc)
 body=f'''<header><div class="wrap">
 <a class="logo" href="#top">DQT HEALTH CONCIERGE</a>
@@ -47,12 +58,13 @@ body=f'''<header><div class="wrap">
 <a class="btn gold" href="https://thevstandard.dqtgroup.vn/">Xem thẻ The V-Standard</a>
 </div></section>
 <section id="bespoke"><div class="wrap">
-<div class="card feature" style="max-width:820px">
-<h3 style="font-size:32px">Y tế cá nhân hóa</h3>
+<div class="card feature two">
+<a class="pic" href="/img/y-te-ca-nhan-hoa.webp"><img src="/img/y-te-ca-nhan-hoa.webp" alt="Ảnh giới thiệu: Y tế cá nhân hóa" loading="lazy" width="900" height="900"></a>
+<div><h3 style="font-size:32px">Y tế cá nhân hóa</h3>
 <p style="color:#cfd5e6;margin:10px 0 6px">Lộ trình chăm sóc sức khỏe thiết kế theo yêu cầu của từng cá nhân hoặc gia đình, do một chuyên viên của DQT Group điều phối với các đơn vị y tế đối tác.</p>
 <div class="price">Phí dịch vụ báo riêng <small>chi phí y tế theo giá niêm yết của đối tác</small></div>
 <a class="btn gold" href="#book" data-svc="{svc[7]}">Trao đổi với chuyên viên</a>
-</div></div></section>
+</div></div></div></section>
 <section id="faq"><div class="wrap" style="max-width:820px">
 <h2>Câu hỏi thường gặp</h2>
 <details><summary>Ai thực hiện xét nghiệm?</summary><p>Đơn vị y tế đối tác được cấp phép lấy mẫu, xét nghiệm và tư vấn chuyên môn. DQT Group chỉ nhận yêu cầu và đặt lịch, không phải cơ sở khám chữa bệnh.</p></details>

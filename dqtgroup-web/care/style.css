@@ -70,3 +70,8 @@ footer .wrap{display:grid;gap:12px}
 /* gọn đầu trang trên điện thoại */
 nav a,.lang a,.logo{white-space:nowrap}
 @media(max-width:720px){header .wrap{height:auto;flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:10px}header .lang{width:100%;display:flex}}
+
+/* ảnh giới thiệu dịch vụ */
+.pic{display:block}.pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#0a1430}
+.svc .pic{margin:-12px -12px 16px}.svc ul{margin-bottom:22px}.svc .btn{margin-top:auto;text-align:center}.svc .price{font-size:24px;margin-bottom:18px}
+.card.feature.two{display:grid}
