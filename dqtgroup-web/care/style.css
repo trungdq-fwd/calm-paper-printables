@@ -1,14 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap");
 
 :root{--navy:#0b1530;--navy2:#111e42;--gold:#c9a45c;--gold2:#e4c98f;--ink:#e9ecf5;--mute:#a5adc4;--line:rgba(201,164,92,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--navy);color:var(--ink)}
 a{color:var(--gold2)}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
+h1,h2,h3{font-family:"Be Vietnam Pro","Segoe UI",sans-serif;font-weight:600;line-height:1.2}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:rgba(11,21,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-family:Georgia,serif;letter-spacing:.08em;color:var(--gold2);text-decoration:none;font-weight:600}
+.logo{font-family:"Be Vietnam Pro","Segoe UI",sans-serif;letter-spacing:.08em;color:var(--gold2);text-decoration:none;font-weight:600}
 nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:14px}
 nav a.cta{border:1px solid var(--gold);padding:7px 14px;border-radius:999px;color:var(--gold2)}
 @media(max-width:720px){nav a:not(.cta){display:none}}
@@ -30,19 +31,19 @@ section h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
 .card.feature{background:linear-gradient(160deg,#16244f,#0d1838);border-color:var(--gold)}
 .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .card h3{font-size:24px;margin:8px 0 6px}
-.price{font-size:30px;font-family:Georgia,serif;color:var(--gold2);margin:10px 0}
+.price{font-size:30px;font-family:"Be Vietnam Pro","Segoe UI",sans-serif;color:var(--gold2);margin:10px 0}
 .price small{font-size:14px;color:var(--mute);font-family:inherit}
 .card ul{list-style:none;margin:10px 0 22px;flex:1}
 .card li{padding:6px 0 6px 22px;position:relative;color:#cfd5e6;font-size:15px}
 .card li:before{content:"";position:absolute;left:0;top:14px;width:10px;height:2px;background:var(--gold)}
 .steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
 .step{padding:22px;border-left:2px solid var(--gold);background:rgba(255,255,255,.02)}
-.step:before{counter-increment:s;content:"0" counter(s);font-family:Georgia,serif;color:var(--gold);font-size:22px;display:block;margin-bottom:6px}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:"Be Vietnam Pro","Segoe UI",sans-serif;color:var(--gold);font-size:22px;display:block;margin-bottom:6px}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{color:var(--mute);font-size:14px}
 .cardmock{aspect-ratio:1.586;border-radius:14px;background:linear-gradient(135deg,#0e3a5c,#1b6a8f 55%,#0d2b45);border:1px solid rgba(255,255,255,.2);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:360px}
-.cardmock .t{font-family:Georgia,serif;letter-spacing:.14em;font-size:13px;color:#dff3ff}
-.cardmock .n{font-family:Georgia,serif;font-size:20px;letter-spacing:.06em}
+.cardmock .t{font-family:"Be Vietnam Pro","Segoe UI",sans-serif;letter-spacing:.14em;font-size:13px;color:#dff3ff}
+.cardmock .n{font-family:"Be Vietnam Pro","Segoe UI",sans-serif;font-size:20px;letter-spacing:.06em}
 .cardmock .r{display:flex;justify-content:space-between;font-size:11px;color:#bfe3f5}
 .two{display:grid;gap:40px;grid-template-columns:1.2fr 1fr;align-items:center}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
