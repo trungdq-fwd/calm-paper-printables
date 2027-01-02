@@ -5,5 +5,6 @@
 {"game": "power", "for": "2026-12-31", "jackpot": 123, "lines": [[4, 5, 8, 23, 37, 39]], "shadow": true, "hits": [1], "date": "2026-12-31"}
 {"game": "mega", "for": "2027-01-01", "jackpot": 16, "lines": [[4, 20, 21, 31, 32, 39]], "shadow": true, "hits": [0], "date": "2027-01-01"}
 {"game": "power", "for": "2026-12-31", "jackpot": 123, "lines": [[5, 14, 23, 49, 53, 54]], "source": "lucky-banknote", "note": "🍀 Bộ số may mắn At–Pro từ tờ 2.000đ (1988, seri HO 5998490) Ti nhặt được.\n• Chơi vui 1 vé 10.000đ, tính vào ngân sách năm.\n• Jackpot dưới ngưỡng 257 tỷ, theo chiến lược thì không mua.\n• Bộ số không làm tăng xác suất trúng (1/28.989.675).", "hits": [2], "date": "2026-12-31"}
-{"game": "power", "for": "2027-01-02", "jackpot": 134, "lines": [[11, 16, 32, 33, 36, 40]], "shadow": true}
+{"game": "power", "for": "2027-01-02", "jackpot": 134, "lines": [[11, 16, 32, 33, 36, 40]], "shadow": true, "hits": [0], "date": "2027-01-02"}
 {"game": "mega", "for": "2027-01-03", "jackpot": 17, "lines": [[4, 9, 17, 24, 33, 36]], "shadow": true}
+{"game": "power", "for": "2027-01-05", "jackpot": 0, "lines": [[23, 32, 36, 37, 41, 55]], "shadow": true}
